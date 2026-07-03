@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 1rem;
+    }
+    
+    .page-title {
+        color: white;
+        font-size: 3rem;
+        font-weight: 700;
+        text-align: center;
+        margin: 3rem 0;
+    }
+    
+    .login-container {
+        background: #272C39;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .login-header {
+        background: #7269E3;
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .login-header h2 {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0;
+    }
+    
+    .login-body {
+        padding: 2rem;
+    }
+    
+    .form-label {
+        color: #b8bcc8 !important;
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    
+    .input-icon {
+        position: absolute;
+        left: 1rem;
+        color: #7269E3;
+        font-size: 1.1rem;
+        z-index: 10;
+    }
+    
+    .form-control {
+        background: #3d4463 !important;
+        border: 1px solid #4a5174 !important;
+        border-radius: 10px !important;
+        color: #b8bcc8 !important;
+        padding: 0.9rem 1rem 0.9rem 2.8rem !important;
+    }
+    
+    .form-control:focus {
+        background: #424866 !important;
+        border-color: #7269E3 !important;
+        box-shadow: none !important;
+    }
+    
+    .form-control::placeholder {
+        color: #6b7299;
+    }
+    
+    .toggle-password {
+        position: absolute;
+        right: 1rem;
+        color: #7269E3;
+        cursor: pointer;
+        font-size: 1.1rem;
+        z-index: 10;
+        transition: color 0.3s ease;
+    }
+    
+    .toggle-password:hover {
+        color: #8379e8;
+    }
+
+    /* Forgot Password Link - Inside Container */
+    .forgot-password-link {
+        text-align: right;
+        margin-top: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .forgot-password-link a {
+        color: #7269E3;
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .forgot-password-link a:hover {
+        color: #8379e8;
+        text-decoration: underline;
+    }
+
+    .forgot-password-link i {
+        font-size: 0.8rem;
+    }
+
+    /* Remember Me Checkbox - CN: Persistent Cookie Feature */
+    .remember-me-container {
+        display: flex;
+        align-items: center;
+        margin: 1rem 0;
+        padding: 0.8rem;
+        background: rgba(114, 105, 227, 0.1);
+        border-radius: 10px;
+        border: 1px solid rgba(114, 105, 227, 0.2);
+    }
+
+    .remember-me-container input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin-right: 0.8rem;
+        cursor: pointer;
+        accent-color: #7269E3;
+    }
+
+    .remember-me-label {
+        color: #b8bcc8;
+        font-size: 0.9rem;
+        cursor: pointer;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .remember-me-label i {
+        color: #7269E3;
+        font-size: 1rem;
+    }
+
+    .remember-info {
+        font-size: 0.75rem;
+        color: #7269E3;
+        margin-top: 0.3rem;
+        display: block;
+    }
+    
+    .btn-primary {
+        background: #7269E3 !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 1rem !important;
+        font-weight: 600 !important;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(114, 105, 227, 0.4);
+        background: #8379e8 !important;
+    }
+    
+    .register-section {
+        text-align: center;
+        margin-top: 2rem;
+    }
+    
+    .register-section p {
+        color: #b8bcc8;
+        margin-bottom: 1rem;
+    }
+    
+    .btn-success {
+        background: #98DEA3 !important;
+        color: #1a1d35 !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 0.8rem 1.5rem !important;
+        font-weight: 600 !important;
+    }
+    
+    .btn-success:hover {
+        background: #a8e8b3 !important;
+        transform: translateY(-2px);
+    }
+    
+    .btn-info {
+        background: #A783A6 !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 0.8rem 1.5rem !important;
+        font-weight: 600 !important;
+    }
+    
+    .btn-info:hover {
+        background: #b793b6 !important;
+        transform: translateY(-2px);
+    }
+</style>
+
+<h1 class="page-title">
+    {% if user_language == 'ur' %}
+        SSMS میں خوش آمدید
+    {% else %}
+        Welcome to the SSMS
+    {% endif %}
+</h1>
+
+<div class="login-container">
+    <div class="login-header">
+        <h2>{% if user_language == 'ur' %}لاگ ان{% else %}Login{% endif %}</h2>
+    </div>
+    <div class="login-body">
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+                <label class="form-label">
+                    {% if user_language == 'ur' %}صارف نام{% else %}Username/UserID{% endif %}
+                </label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    {{ form.username(class="form-control", placeholder="Enter username/UserID") }}
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">
+                    {% if user_language == 'ur' %}پاس ورڈ{% else %}Password{% endif %}
+                </label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    {{ form.password(class="form-control", placeholder="Enter password", id="password") }}
+                    <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+                </div>
+            </div>
+
+            <!-- Forgot Password Link - INSIDE Container -->
+            <div class="forgot-password-link">
+                <a href="{{ url_for('forgot_password') }}">
+                    <i class="fas fa-question-circle"></i>
+                    {% if user_language == 'ur' %}
+                        پاس ورڈ بھول گئے؟
+                    {% else %}
+                        Forgot Password?
+                    {% endif %}
+                </a>
+            </div>
+
+            <!-- Remember Me Checkbox - Computer Networks: Persistent Cookie -->
+            <div class="remember-me-container">
+                <input type="checkbox" id="remember_me" name="remember_me" checked>
+                <label class="remember-me-label" for="remember_me">
+                    <i class="fas fa-cookie-bite"></i>
+                    <div>
+                        {% if user_language == 'ur' %}
+                            مجھے یاد رکھیں (30 دن)
+                        {% else %}
+                            Remember Me (30 days)
+                        {% endif %}
+                        <small class="remember-info">
+                            {% if user_language == 'ur' %}
+                                کوکیز استعمال کرتا ہے
+                            {% else %}
+                                Uses persistent cookies
+                            {% endif %}
+                        </small>
+                    </div>
+                </label>
+            </div>
+
+            <div class="d-grid">
+                {{ form.submit(class="btn btn-primary btn-lg") }}
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="register-section">
+    <p>
+        {% if user_language == 'ur' %}
+            اکاؤنٹ نہیں ہے؟
+        {% else %}
+            Don't have an account?
+        {% endif %}
+    </p>
+    <a href="/register/student" class="btn btn-success me-3">
+        {% if user_language == 'ur' %}طالب علم کے طور پر رجسٹر کریں{% else %}Register as Student{% endif %}
+    </a>
+    <a href="/register/teacher" class="btn btn-info">
+        {% if user_language == 'ur' %}استاد کے طور پر رجسٹر کریں{% else %}Register as Teacher{% endif %}
+    </a>
+</div>
+
+<script>
+    // Toggle password visibility
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+
+    if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    }
+
+    // Computer Networks: Cookie Debug
+    console.log('[CN: Login Page] Current cookies:', document.cookie);
+</script>
+{% endblock %}

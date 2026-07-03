@@ -1,0 +1,654 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 2rem 0;
+        padding: 0 2rem;
+        gap: 1rem;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .page-title i {
+        color: #8b5cf6;
+    }
+
+    .header-actions {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .settings-btn {
+        background: rgba(139, 92, 246, 0.1);
+        border: 2px solid #8b5cf6;
+        cursor: pointer;
+        padding: 12px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        text-decoration: none;
+    }
+
+    .settings-btn:hover {
+        background: #8b5cf6;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+    }
+
+    .settings-btn i {
+        font-size: 22px;
+        color: #8b5cf6;
+        transition: all 0.3s ease;
+    }
+
+    .settings-btn:hover i {
+        color: white;
+        transform: rotate(90deg);
+    }
+
+    .messages-btn, .announcements-btn {
+        padding: 0.9rem 1.5rem;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        color: white;
+        position: relative;
+    }
+
+    .messages-btn {
+        background: linear-gradient(135deg, #06b6d4, #0891b2);
+    }
+
+    .messages-btn:hover {
+        background: linear-gradient(135deg, #0891b2, #0e7490);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(6, 182, 212, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .announcements-btn {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+
+    .announcements-btn:hover {
+        background: linear-gradient(135deg, #d97706, #b45309);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(245, 158, 11, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .message-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #ef4444;
+        color: white;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5);
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    /* Stats Cards */
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        padding: 0 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: #1e293b;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        border: 1px solid #334155;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+    }
+
+    .stat-card.courses::before { background: #8b5cf6; }
+    .stat-card.students::before { background: #06b6d4; }
+    .stat-card.messages::before { background: #10b981; }
+    .stat-card.attendance::before { background: #f59e0b; }
+    .stat-card.risk::before { background: #ef4444; }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .stat-card h5 {
+        color: #94a3b8;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .stat-card h5 i {
+        font-size: 1rem;
+    }
+
+    .stat-card h2 {
+        color: white;
+        font-size: 2.5rem;
+        margin: 0;
+        font-weight: 700;
+    }
+
+    /* Table Styling */
+    .table-wrapper {
+        background: #1e293b;
+        border-radius: 20px;
+        padding: 0;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        overflow: hidden;
+        margin: 0 2rem 2rem 2rem;
+        border: 1px solid #334155;
+    }
+
+    .table-header {
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid #334155;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .table-header h4 {
+        color: white;
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .table-header h4 i {
+        color: #8b5cf6;
+    }
+
+    .create-course-btn {
+        padding: 0.9rem 1.8rem;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        color: white;
+        background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    }
+
+    .create-course-btn:hover {
+        background: linear-gradient(135deg, #a78bfa, #c4b5fd);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+        color: white;
+        text-decoration: none;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+    }
+
+    .custom-table thead {
+        background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+    }
+
+    .custom-table thead th {
+        padding: 1.2rem 1rem;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: white;
+        border: none;
+        white-space: nowrap;
+    }
+
+    .custom-table tbody tr {
+        background: #1e293b;
+        border-bottom: 1px solid #334155;
+        transition: all 0.2s ease;
+    }
+
+    .custom-table tbody tr:hover {
+        background: #334155;
+    }
+
+    .custom-table tbody td {
+        padding: 1rem;
+        color: #94a3b8;
+        font-size: 0.9rem;
+        border: none;
+    }
+
+    .custom-table tbody td:first-child {
+        color: white;
+        font-weight: 700;
+    }
+
+    /* Badges */
+    .badge {
+        display: inline-block;
+        padding: 0.4rem 0.8rem;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-align: center;
+        min-width: 60px;
+    }
+
+    .badge-success {
+        background: #10b981;
+        color: white;
+    }
+
+    .badge-danger {
+        background: #ef4444;
+        color: white;
+    }
+
+    /* Action Buttons */
+    .action-btn {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin: 0 0.2rem;
+        text-decoration: none;
+        color: white;
+    }
+
+    .btn-view {
+        background: #8b5cf6;
+    }
+
+    .btn-view:hover {
+        background: #a78bfa;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-upload {
+        background: #06b6d4;
+    }
+
+    .btn-upload:hover {
+        background: #0891b2;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-attendance {
+        background: #10b981;
+    }
+
+    .btn-attendance:hover {
+        background: #059669;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    /* Alert Boxes */
+    .alert-box {
+        background: #1e293b;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin: 0 2rem 2rem 2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        border: 1px solid #334155;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .alert-box::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+    }
+
+    .alert-box.warning::before {
+        background: #f59e0b;
+    }
+
+    .alert-box.danger::before {
+        background: #ef4444;
+    }
+
+    .alert-box h4 {
+        color: white;
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .alert-box.warning h4 i {
+        color: #f59e0b;
+    }
+
+    .alert-box.danger h4 i {
+        color: #ef4444;
+    }
+
+    .alert-box ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .alert-box li {
+        color: #cbd5e1;
+        padding: 0.8rem;
+        margin: 0.5rem 0;
+        background: #0f172a;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .alert-box p {
+        color: #10b981;
+        margin: 0;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 3rem;
+        color: #94a3b8;
+    }
+
+    .no-data i {
+        font-size: 3rem;
+        color: #8b5cf6;
+        display: block;
+        margin-bottom: 1rem;
+    }
+
+    .no-data h4 {
+        color: white;
+        margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .header-actions {
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .messages-btn, .announcements-btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        .stats-container {
+            grid-template-columns: 1fr;
+        }
+
+        .table-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .create-course-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .action-btn {
+            width: 100%;
+            justify-content: center;
+            margin: 0.2rem 0;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <h1 class="page-title">
+        <i class="fas fa-chalkboard-teacher"></i> Teacher Dashboard
+    </h1>
+    <div class="header-actions">
+        <a href="{{ url_for('teacher_settings') }}" class="settings-btn" title="Settings">
+            <i class="fas fa-cog"></i>
+        </a>
+        <a href="{{ url_for('teacher_messages') }}" class="messages-btn">
+            <i class="fas fa-envelope"></i> Messages
+            {% if unread_messages > 0 %}
+            <span class="message-badge">{{ unread_messages }}</span>
+            {% endif %}
+        </a>
+        <a href="{{ url_for('teacher_announcements') }}" class="announcements-btn">
+            <i class="fas fa-bullhorn"></i> Announcements
+        </a>
+    </div>
+</div>
+
+<!-- Quick Stats -->
+<div class="stats-container">
+    <div class="stat-card courses">
+        <h5><i class="fas fa-book"></i> My Courses</h5>
+        <h2>{{ courses|length }}</h2>
+    </div>
+    <div class="stat-card students">
+        <h5><i class="fas fa-user-graduate"></i> Total Students</h5>
+        <h2>{{ students|length }}</h2>
+    </div>
+    <div class="stat-card messages">
+        <h5><i class="fas fa-envelope"></i> New Messages</h5>
+        <h2>{{ unread_messages }}</h2>
+    </div>
+    <div class="stat-card attendance">
+        <h5><i class="fas fa-exclamation-triangle"></i> Low Attendance</h5>
+        <h2>{{ low_att|length }}</h2>
+    </div>
+    <div class="stat-card risk">
+        <h5><i class="fas fa-heartbeat"></i> At Risk</h5>
+        <h2>{{ at_risk|length }}</h2>
+    </div>
+</div>
+
+<!-- My Courses Section -->
+<div class="table-wrapper">
+    <div class="table-header">
+        <h4><i class="fas fa-book-open"></i> My Courses</h4>
+        <a href="{{ url_for('teacher_create_course') }}" class="create-course-btn">
+            <i class="fas fa-plus-circle"></i> Create New Course
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Enrolled</th>
+                    <th>Capacity</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if courses %}
+                {% for course in courses %}
+                <tr>
+                    <td><strong>{{ course.course_code }}</strong></td>
+                    <td>{{ course.course_name }}</td>
+                    <td>
+                        <span class="badge {% if course.current_enrolled >= course.max_capacity %}badge-danger{% else %}badge-success{% endif %}">
+                            {{ course.current_enrolled }}
+                        </span>
+                    </td>
+                    <td>{{ course.max_capacity }}</td>
+                    <td>
+                        <a href="{{ url_for('teacher_course_detail', course_id=course.id) }}" 
+                           class="action-btn btn-view">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                        <a href="{{ url_for('teacher_upload_assignment', course_id=course.id) }}" 
+                           class="action-btn btn-upload">
+                            <i class="fas fa-upload"></i> Assignment
+                        </a>
+                        <a href="{{ url_for('teacher_mark_attendance', course_id=course.id) }}" 
+                           class="action-btn btn-attendance">
+                            <i class="fas fa-check-circle"></i> Attendance
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="5">
+                        <div class="no-data">
+                            <i class="fas fa-book-open"></i>
+                            <h4>No Courses Yet!</h4>
+                            <p>Click "Create New Course" to get started.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Low Attendance Alert -->
+<div class="alert-box warning">
+    <h4><i class="fas fa-exclamation-triangle"></i> Students with Low Attendance (&lt;75%)</h4>
+    {% if low_att %}
+    <ul>
+        {% for s in low_att %}
+        <li>
+            <span>
+                <strong>{{ s.student_id }}</strong> - {{ s.email }}
+            </span>
+            <span class="badge" style="background: #f59e0b; color: white;">
+                {{ s.attendance }}%
+            </span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p><i class="fas fa-check-circle"></i> All students have good attendance!</p>
+    {% endif %}
+</div>
+
+<!-- At-Risk Students Alert -->
+<div class="alert-box danger">
+    <h4><i class="fas fa-heartbeat"></i> Students at Risk (Predicted Score &lt;60)</h4>
+    {% if at_risk %}
+    <ul>
+        {% for s in at_risk %}
+        <li>
+            <span>
+                <strong>{{ s.student_id }}</strong> - {{ s.email }}
+            </span>
+            <span class="badge badge-danger">
+                Score: {{ s.final_score }}
+            </span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p><i class="fas fa-check-circle"></i> All students are performing well!</p>
+    {% endif %}
+</div>
+
+{% endblock %}

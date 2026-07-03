@@ -1,0 +1,384 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .dashboard-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 1rem 2rem 1rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 2rem 2rem 2rem 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        margin: 0;
+    }
+
+    .header-actions {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .messages-btn {
+        background: linear-gradient(135deg, #17A2B8, #138496);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);
+        position: relative;
+    }
+
+    .messages-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(23, 162, 184, 0.5);
+        text-decoration: none;
+        color: white;
+    }
+
+    .message-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #FF6B6B;
+        color: white;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        box-shadow: 0 2px 8px rgba(255, 107, 107, 0.5);
+    }
+
+    .settings-btn {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 12px;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        text-decoration: none;
+    }
+
+    .settings-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: rotate(90deg);
+        text-decoration: none;
+    }
+
+    .settings-btn i {
+        font-size: 28px;
+        color: white;
+    }
+
+    /* Student Info Card */
+    .student-info {
+        background: linear-gradient(135deg, #2d3250, #363b5e);
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin: 0 2rem 2rem 2rem;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .info-item {
+        text-align: center;
+    }
+
+    .info-item .label {
+        color: #9ca3af;
+        font-size: 0.9rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .info-item .value {
+        color: white;
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    /* Dashboard Cards Grid */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 0 2rem 2rem 2rem;
+    }
+
+    /* Clickable Dashboard Cards */
+    .dashboard-card {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        text-decoration: none;
+        display: block;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .dashboard-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 50px rgba(124, 111, 214, 0.4);
+    }
+
+    .dashboard-card:hover::before {
+        opacity: 1;
+    }
+
+    .dashboard-card i {
+        font-size: 3.5rem;
+        color: white;
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .dashboard-card h3 {
+        color: white;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .dashboard-card p {
+        color: rgba(255,255,255,0.9);
+        font-size: 1rem;
+    }
+
+    .dashboard-card .badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: white;
+        color: #7c6fd6;
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    /* Theme Consistent Colors for Cards */
+    .dashboard-card.courses { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .dashboard-card.assignments { background: linear-gradient(135deg, #7c6fd6, #9b8ce8); }
+    .dashboard-card.grades { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .dashboard-card.attendance { background: linear-gradient(135deg, #7c6fd6, #9b8ce8); }
+    .dashboard-card.prediction { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .dashboard-card.messages { background: linear-gradient(135deg, #7c6fd6, #9b8ce8); }
+    .dashboard-card.announcements { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .dashboard-card.dmc { background: linear-gradient(135deg, #7c6fd6, #9b8ce8); }
+    .dashboard-card.settings { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .dashboard-card.cgpa-card { background: linear-gradient(135deg, #667eea, #764ba2); }
+
+    .no-data {
+        text-align: center;
+        padding: 3rem 2rem;
+        color: #9ca3af;
+    }
+
+    .no-data i {
+        font-size: 3rem;
+        color: #7269E3;
+        display: block;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            margin: 2rem 1rem;
+        }
+
+        .header-actions {
+            width: 100%;
+            justify-content: flex-end;
+        }
+
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+            margin: 0 1rem 2rem 1rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+        }
+
+        .student-info {
+            flex-direction: column;
+            margin: 0 1rem 2rem 1rem;
+        }
+    }
+</style>
+
+<div class="dashboard-container">
+    <!-- Page Header with Settings -->
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="fas fa-graduation-cap"></i> Student Dashboard
+        </h1>
+        <div class="header-actions">
+            <a href="{{ url_for('student_message_history') }}" class="messages-btn">
+                <i class="fas fa-envelope"></i>
+                Messages
+                {% if sent_messages|length > 0 %}
+                <span class="message-badge">{{ sent_messages|length }}</span>
+                {% endif %}
+            </a>
+            <a href="{{ url_for('student_settings') }}" class="settings-btn" title="Settings">
+                <i class="fas fa-cog"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Student Info Bar -->
+    <div class="student-info">
+        <div class="info-item">
+            <div class="label">Student ID</div>
+            <div class="value">{{ student.student_id }}</div>
+        </div>
+        <div class="info-item">
+            <div class="label">Current Semester</div>
+            <div class="value">Semester {{ student.current_semester }}</div>
+        </div>
+        <div class="info-item">
+            <div class="label">Section</div>
+            <div class="value">{{ student.section or 'N/A' }}</div>
+        </div>
+        <div class="info-item">
+            <div class="label">Email</div>
+            <div class="value" style="font-size: 1rem;">{{ student.email }}</div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Cards -->
+    <div class="dashboard-grid" id="mainDashboard">
+        <!-- ⭐ CGPA Entry Card -->
+        <a href="{{url_for('student_cgpa_history')}}" class="dashboard-card cgpa-card">
+            <i class="fas fa-chart-bar"></i>
+            <h3>Academic Performance</h3>
+            <p>Edit and view cgpa</p>
+        </a>
+
+        <!-- Courses Card -->
+        <a href="{{ url_for('student_courses') }}" class="dashboard-card courses">
+            <span class="badge">{{ registrations|length }}</span>
+            <i class="fas fa-book-open"></i>
+            <h3>My Courses</h3>
+            <p>View enrolled courses</p>
+        </a>
+
+        <!-- Assignments Card -->
+        <a href="{{ url_for('student_assignments') }}" class="dashboard-card assignments">
+            <span class="badge">{{ assignments|length }}</span>
+            <i class="fas fa-tasks"></i>
+            <h3>Assignments</h3>
+            <p>Submit and track assignments</p>
+        </a>
+
+        <!-- Grades Card -->
+        <a href="{{ url_for('student_grades') }}" class="dashboard-card grades">
+            <span class="badge">{{ submissions|length }}</span>
+            <i class="fas fa-award"></i>
+            <h3>My Grades</h3>
+            <p>View your grades</p>
+        </a>
+
+        <!-- Attendance Card -->
+        <a href="{{ url_for('student_attendance') }}" class="dashboard-card attendance">
+            {% if attendance_summary %}
+            <span class="badge">{{ "%.0f"|format(attendance_summary.percentage) }}%</span>
+            {% endif %}
+            <i class="fas fa-calendar-check"></i>
+            <h3>Attendance</h3>
+            <p>Track your attendance</p>
+        </a>
+
+        <!-- Performance Prediction Card (Hidden for 1st Semester) -->
+        {% if student.current_semester > 1 %}
+        <a href="{{ url_for('student_prediction') }}" class="dashboard-card prediction">
+            <i class="fas fa-chart-line"></i>
+            <h3>Performance Predictor</h3>
+            <p>Predict your final score</p>
+        </a>
+        {% endif %}
+
+        <!-- ✅ Messages Card - PROPER STYLING -->
+        <a href="{{ url_for('student_send_message_page') }}" class="dashboard-card messages">
+            {% if sent_messages|length > 0 %}
+            <span class="badge">{{ sent_messages|length }}</span>
+            {% endif %}
+            <i class="fas fa-paper-plane"></i>
+            <h3>Send Message</h3>
+            <p>Contact your teachers</p>
+        </a>
+
+        <!-- Announcements Card -->
+        <a href="{{ url_for('student_announcements') }}" class="dashboard-card announcements">
+            <i class="fas fa-bullhorn"></i>
+            <h3>Announcements</h3>
+            <p>View important updates</p>
+        </a>
+
+        <!-- DMC Card (Only for Semester 2+) -->
+        {% if student.current_semester > 1 %}
+        <a href="{{ url_for('student_dmc') }}" class="dashboard-card dmc">
+            <i class="fas fa-file-alt"></i>
+            <h3>My DMC</h3>
+            <p>Generate transcript</p>
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

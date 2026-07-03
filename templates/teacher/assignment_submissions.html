@@ -1,0 +1,498 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .page-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #3d4463;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .btn-back {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-back:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+
+    .assignment-info {
+        background: linear-gradient(135deg, #2d3250, #363b5e);
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        border: 2px solid #667eea;
+    }
+
+    .assignment-info h3 {
+        color: white;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+
+    .assignment-info p {
+        color: #b8bcc8;
+        margin: 0.5rem 0;
+    }
+
+    .submissions-table {
+        background: linear-gradient(135deg, #2d3250, #363b5e);
+        border-radius: 15px;
+        overflow: hidden;
+        border: 2px solid #3d4463;
+    }
+
+    .table-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        padding: 1rem;
+        color: white;
+        font-weight: 700;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .submission-card {
+        background: rgba(26, 29, 53, 0.5);
+        padding: 1.5rem;
+        margin: 1rem;
+        border-radius: 10px;
+        border: 2px solid #3d4463;
+        transition: all 0.3s ease;
+    }
+
+    .submission-card:hover {
+        border-color: #667eea;
+        transform: translateX(5px);
+    }
+
+    .student-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #3d4463;
+    }
+
+    .student-name {
+        color: white;
+        font-size: 1.2rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .status-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .badge-submitted {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+    }
+
+    .badge-not-submitted {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: white;
+    }
+
+    .badge-graded {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+    }
+
+    .submission-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .detail-item {
+        color: #b8bcc8;
+        font-size: 0.95rem;
+    }
+
+    .detail-item strong {
+        color: white;
+    }
+
+    .submission-file {
+        background: rgba(102, 126, 234, 0.1);
+        padding: 1rem;
+        border-radius: 8px;
+        border: 2px solid #667eea;
+        margin: 1rem 0;
+    }
+
+    .file-actions {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        margin-top: 0.8rem;
+    }
+
+    .btn-view {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-view:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+
+    .btn-download {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-download:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        color: white;
+    }
+
+    /* Grading Section */
+    .grading-section {
+        background: rgba(102, 126, 234, 0.05);
+        padding: 1.2rem;
+        border-radius: 10px;
+        border: 2px solid #667eea;
+        margin-top: 1rem;
+    }
+
+    .grading-section h5 {
+        color: white;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .form-group label {
+        color: white;
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.8rem;
+        background: #1a1d35;
+        border: 2px solid #3d4463;
+        border-radius: 8px;
+        color: white;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        background: #272C39;
+    }
+
+    textarea.form-control {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .btn-grade {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 0.8rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-grade:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .graded-info {
+        background: rgba(16, 185, 129, 0.1);
+        padding: 1rem;
+        border-radius: 8px;
+        border: 2px solid #10b981;
+        margin-top: 1rem;
+    }
+
+    .graded-info h6 {
+        color: white;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .graded-info .marks {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0.5rem 0;
+    }
+
+    .graded-info .feedback {
+        color: #b8bcc8;
+        font-style: italic;
+        margin-top: 0.5rem;
+    }
+
+    .no-submissions {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #9ca3af;
+    }
+
+    .no-submissions i {
+        font-size: 4rem;
+        color: #667eea;
+        opacity: 0.6;
+        margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .submission-details {
+            grid-template-columns: 1fr;
+        }
+
+        .file-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="page-container">
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="fas fa-clipboard-check"></i>
+            Review Submissions
+        </h1>
+        <a href="{{ url_for('teacher_dashboard') }}" class="btn-back">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Assignment Information -->
+    <div class="assignment-info">
+        <h3><i class="fas fa-book"></i> {{ assignment.title }}</h3>
+        <p><strong>Course:</strong> {{ course.course_code }} - {{ course.course_name }}</p>
+        <p><strong>Due Date:</strong> {{ assignment.due_date.strftime('%d %b %Y, %H:%M') }}</p>
+        <p><strong>Max Marks:</strong> {{ assignment.max_marks }}</p>
+        <p><strong>Description:</strong> {{ assignment.description }}</p>
+    </div>
+
+    <!-- Submissions Table -->
+    <div class="submissions-table">
+        <div class="table-header">
+            <i class="fas fa-users"></i>
+            Student Submissions ({{ students_data|length }} Students)
+        </div>
+
+        {% if students_data %}
+            {% for data in students_data %}
+            <div class="submission-card">
+                <div class="student-info">
+                    <div class="student-name">
+                        <i class="fas fa-user-graduate"></i>
+                        {{ data.student.name }} ({{ data.student.roll_number }})
+                    </div>
+                    {% if data.submission %}
+                        {% if data.submission.marks_obtained is not none %}
+                            <span class="status-badge badge-graded">
+                                <i class="fas fa-check-double"></i> Graded
+                            </span>
+                        {% else %}
+                            <span class="status-badge badge-submitted">
+                                <i class="fas fa-clock"></i> Pending Review
+                            </span>
+                        {% endif %}
+                    {% else %}
+                        <span class="status-badge badge-not-submitted">
+                            <i class="fas fa-exclamation-circle"></i> Not Submitted
+                        </span>
+                    {% endif %}
+                </div>
+
+                {% if data.submission %}
+                    <div class="submission-details">
+                        <div class="detail-item">
+                            <strong>Submitted:</strong> {{ data.submission.submitted_at.strftime('%d %b %Y, %H:%M') }}
+                        </div>
+                        <div class="detail-item">
+                            <strong>Email:</strong> {{ data.student.user.email }}
+                        </div>
+                    </div>
+
+                    <!-- Submission File -->
+                    <div class="submission-file">
+                        <p style="color: white; margin-bottom: 0.5rem;">
+                            <i class="fas fa-file"></i> <strong>Submitted File</strong>
+                        </p>
+                        <div class="file-actions">
+                            <a href="/{{ data.submission.file_path }}" 
+                               class="btn-view" 
+                               target="_blank">
+                                <i class="fas fa-eye"></i> View File
+                            </a>
+                            <a href="/{{ data.submission.file_path }}" 
+                               class="btn-download"
+                               download>
+                                <i class="fas fa-download"></i> Download
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Grading Section -->
+                    {% if data.submission.marks_obtained is none %}
+                        <div class="grading-section">
+                            <h5><i class="fas fa-star"></i> Grade This Submission</h5>
+                            <form method="POST" action="{{ url_for('teacher_grade_submission', submission_id=data.submission.id) }}">
+                                <div class="form-group">
+                                    <label for="marks_{{ data.submission.id }}">
+                                        Marks Obtained (out of {{ assignment.max_marks }})
+                                    </label>
+                                    <input type="number" 
+                                           class="form-control" 
+                                           id="marks_{{ data.submission.id }}"
+                                           name="marks" 
+                                           min="0" 
+                                           max="{{ assignment.max_marks }}" 
+                                           step="0.5"
+                                           placeholder="Enter marks (e.g., 85)" 
+                                           required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="feedback_{{ data.submission.id }}">
+                                        Feedback (Optional)
+                                    </label>
+                                    <textarea class="form-control" 
+                                              id="feedback_{{ data.submission.id }}"
+                                              name="feedback" 
+                                              placeholder="Write your feedback here..."></textarea>
+                                </div>
+                                <button type="submit" class="btn-grade">
+                                    <i class="fas fa-check"></i> Submit Grade
+                                </button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <!-- Already Graded -->
+                        <div class="graded-info">
+                            <h6><i class="fas fa-trophy"></i> Graded Information</h6>
+                            <div class="marks">
+                                {{ data.submission.marks_obtained }} / {{ assignment.max_marks }}
+                            </div>
+                            {% if data.submission.feedback %}
+                                <p class="feedback">
+                                    <strong>Feedback:</strong> {{ data.submission.feedback }}
+                                </p>
+                            {% endif %}
+                            <p style="color: #9ca3af; font-size: 0.85rem; margin-top: 0.5rem;">
+                                Graded on: {{ data.submission.graded_at.strftime('%d %b %Y, %H:%M') if data.submission.graded_at else 'N/A' }}
+                            </p>
+                        </div>
+                    {% endif %}
+
+                {% else %}
+                    <p style="color: #9ca3af; text-align: center; padding: 1rem;">
+                        <i class="fas fa-inbox"></i> Student has not submitted yet
+                    </p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-submissions">
+                <i class="fas fa-user-slash"></i>
+                <p>No students enrolled in this course yet</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

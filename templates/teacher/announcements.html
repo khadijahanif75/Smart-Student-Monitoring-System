@@ -1,0 +1,679 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .announcements-container {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 2rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .page-title i {
+        color: #8b5cf6;
+        margin-right: 0.5rem;
+    }
+
+    .btn-back {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-back:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(124, 111, 214, 0.4);
+    }
+
+    /* Success/Error Messages */
+    .alert-message {
+        padding: 1.2rem 1.5rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .alert-success {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        border: 2px solid #047857;
+    }
+
+    .alert-error {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+        border: 2px solid #b91c1c;
+    }
+
+    .alert-message i {
+        font-size: 1.5rem;
+    }
+
+    .alert-message .alert-content {
+        flex: 1;
+    }
+
+    .alert-message .alert-content strong {
+        display: block;
+        font-size: 1.1rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .announcement-form-card {
+        background: #1e293b;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        border: 1px solid #334155;
+        margin-bottom: 2rem;
+    }
+
+    .section-title {
+        color: white;
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 2px solid #8b5cf6;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .section-title i {
+        color: #8b5cf6;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        color: #cbd5e1;
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-group label i {
+        color: #8b5cf6;
+        margin-right: 0.3rem;
+        width: 20px;
+    }
+
+    .form-group label .required {
+        color: #ef4444;
+        margin-left: 0.2rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.9rem 1.2rem;
+        background: #0f172a;
+        border: 2px solid #334155;
+        border-radius: 10px;
+        color: white;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    }
+
+    .form-control.error {
+        border-color: #ef4444;
+    }
+
+    .form-control option {
+        background: #1e293b;
+        color: white;
+    }
+
+    textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+        font-family: inherit;
+    }
+
+    .error-message {
+        color: #ef4444;
+        font-size: 0.85rem;
+        margin-top: 0.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .error-message i {
+        font-size: 0.9rem;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 1rem;
+        background: #0f172a;
+        border-radius: 10px;
+        border: 2px solid #334155;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .checkbox-group:hover {
+        border-color: #8b5cf6;
+        background: rgba(139, 92, 246, 0.05);
+    }
+
+    .checkbox-group input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: #8b5cf6;
+    }
+
+    .checkbox-group label {
+        margin: 0;
+        cursor: pointer;
+        user-select: none;
+        color: #cbd5e1;
+    }
+
+    .priority-selector {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: 0.5rem;
+    }
+
+    .priority-card {
+        padding: 1.5rem;
+        background: #0f172a;
+        border: 2px solid #334155;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .priority-card:hover {
+        border-color: #8b5cf6;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(139, 92, 246, 0.2);
+    }
+
+    .priority-card.selected {
+        border-color: #8b5cf6;
+        background: rgba(139, 92, 246, 0.15);
+        box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .priority-card i {
+        font-size: 2.5rem;
+        margin-bottom: 0.8rem;
+        display: block;
+    }
+
+    .priority-card.normal i { color: #8b5cf6; }
+    .priority-card.high i { color: #f59e0b; }
+    .priority-card.urgent i { color: #ef4444; }
+
+    .priority-card span {
+        font-weight: 600;
+        color: white;
+        font-size: 1rem;
+        display: block;
+    }
+
+    .info-box {
+        background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        border-radius: 12px;
+        padding: 1.2rem;
+        margin-bottom: 1.5rem;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .info-box i {
+        font-size: 2rem;
+        opacity: 0.9;
+    }
+
+    .info-box p {
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 1.2rem;
+        background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .btn-submit:hover:not(:disabled) {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(139, 92, 246, 0.5);
+        background: linear-gradient(135deg, #a78bfa, #c4b5fd);
+    }
+
+    .btn-submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .btn-submit .spinner {
+        display: none;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+
+    .btn-submit.loading .spinner {
+        display: inline-block;
+    }
+
+    .btn-submit.loading .btn-text {
+        display: none;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .help-text {
+        color: #94a3b8;
+        font-size: 0.85rem;
+        margin-top: 0.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .help-text i {
+        color: #8b5cf6;
+    }
+
+    .char-counter {
+        text-align: right;
+        color: #94a3b8;
+        font-size: 0.85rem;
+        margin-top: 0.4rem;
+    }
+
+    .char-counter.warning {
+        color: #f59e0b;
+    }
+
+    .char-counter.error {
+        color: #ef4444;
+    }
+
+    @media (max-width: 768px) {
+        .priority-selector {
+            grid-template-columns: 1fr;
+        }
+
+        .announcement-form-card {
+            padding: 1.5rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<div class="announcements-container">
+    <a href="{{ url_for('teacher_dashboard') }}" class="btn-back">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <h1 class="page-title">
+        <i class="fas fa-bullhorn"></i> Create Announcement
+    </h1>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert-message alert-{{ category }}">
+                    <i class="fas fa-{% if category == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                    <div class="alert-content">
+                        <strong>{% if category == 'success' %}Success!{% else %}Error!{% endif %}</strong>
+                        <p>{{ message }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="announcement-form-card">
+        <div class="section-title">
+            <i class="fas fa-edit"></i> Announcement Details
+        </div>
+
+        <div class="info-box">
+            <i class="fas fa-info-circle"></i>
+            <p>
+                <strong>Create announcements</strong> to communicate with your students. 
+                You can target specific courses, semesters, or all students.
+            </p>
+        </div>
+
+        <form method="POST" id="announcementForm">
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                <label for="title">
+                    <i class="fas fa-heading"></i> Title<span class="required">*</span>
+                </label>
+                {{ form.title(class="form-control", id="title", placeholder="e.g., Assignment 3 Deadline Extended") }}
+                {% if form.title.errors %}
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>{{ form.title.errors[0] }}</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="content">
+                    <i class="fas fa-align-left"></i> Content<span class="required">*</span>
+                </label>
+                {{ form.content(class="form-control", id="content", placeholder="Write your announcement content here...", maxlength="2000") }}
+                <div class="char-counter" id="charCounter">0 / 2000 characters</div>
+                {% if form.content.errors %}
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>{{ form.content.errors[0] }}</span>
+                    </div>
+                {% endif %}
+                <div class="help-text">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Be clear and concise. Include all necessary details.</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="targetAudience">
+                    <i class="fas fa-users"></i> Target Audience<span class="required">*</span>
+                </label>
+                {{ form.target_audience(class="form-control", id="targetAudience") }}
+                <div class="help-text">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Choose who will see this announcement</span>
+                </div>
+            </div>
+
+            <div class="form-group" id="courseGroup" style="display: none;">
+                <label for="courseId">
+                    <i class="fas fa-book"></i> Select Course
+                </label>
+                {{ form.course_id(class="form-control", id="courseId") }}
+            </div>
+
+            <div class="form-group" id="semesterGroup" style="display: none;">
+                <label for="semester">
+                    <i class="fas fa-calendar-alt"></i> Select Semester
+                </label>
+                {{ form.semester(class="form-control", id="semester") }}
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <i class="fas fa-exclamation-circle"></i> Priority Level<span class="required">*</span>
+                </label>
+                <div class="priority-selector">
+                    <div class="priority-card normal selected" data-priority="normal">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Normal</span>
+                    </div>
+                    <div class="priority-card high" data-priority="high">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>High</span>
+                    </div>
+                    <div class="priority-card urgent" data-priority="urgent">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Urgent</span>
+                    </div>
+                </div>
+                <input type="hidden" name="priority" id="priorityInput" value="normal">
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    {{ form.is_result_announcement(id="resultCheck") }}
+                    <label for="resultCheck">{{ form.is_result_announcement.label.text }}</label>
+                </div>
+                <div class="help-text">
+                    <i class="fas fa-trophy"></i>
+                    <span>Check this if announcing grades or results</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    {{ form.send_email(id="emailCheck") }}
+                    <label for="emailCheck">{{ form.send_email.label.text }}</label>
+                </div>
+                <div class="help-text">
+                    <i class="fas fa-envelope"></i>
+                    <span>Students will receive email notifications</span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+                <span class="spinner"></span>
+                <span class="btn-text">
+                    <i class="fas fa-paper-plane"></i> Post Announcement
+                </span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Form elements
+    const form = document.getElementById('announcementForm');
+    const targetAudience = document.getElementById('targetAudience');
+    const courseGroup = document.getElementById('courseGroup');
+    const semesterGroup = document.getElementById('semesterGroup');
+    const titleField = document.getElementById('title');
+    const contentField = document.getElementById('content');
+    const charCounter = document.getElementById('charCounter');
+    const submitBtn = document.getElementById('submitBtn');
+    const priorityInput = document.getElementById('priorityInput');
+    const priorityCards = document.querySelectorAll('.priority-card');
+
+    // Priority selection
+    priorityCards.forEach(card => {
+        card.addEventListener('click', function() {
+            // Remove selected class from all cards
+            priorityCards.forEach(c => c.classList.remove('selected'));
+            // Add selected class to clicked card
+            this.classList.add('selected');
+            // Update hidden input value
+            priorityInput.value = this.dataset.priority;
+        });
+    });
+
+    // Set initial priority value
+    priorityInput.value = 'normal';
+
+    // Character counter for content
+    function updateCharCounter() {
+        const length = contentField.value.length;
+        const maxLength = 2000;
+        charCounter.textContent = `${length} / ${maxLength} characters`;
+        
+        if (length > maxLength * 0.9) {
+            charCounter.classList.add('warning');
+        } else {
+            charCounter.classList.remove('warning');
+        }
+        
+        if (length >= maxLength) {
+            charCounter.classList.add('error');
+        } else {
+            charCounter.classList.remove('error');
+        }
+    }
+
+    contentField.addEventListener('input', updateCharCounter);
+    updateCharCounter();
+
+    // Show/hide course and semester fields based on target audience
+    function updateTargetFields() {
+        courseGroup.style.display = 'none';
+        semesterGroup.style.display = 'none';
+
+        if (targetAudience.value === 'course') {
+            courseGroup.style.display = 'block';
+        } else if (targetAudience.value === 'semester') {
+            semesterGroup.style.display = 'block';
+        }
+    }
+
+    targetAudience.addEventListener('change', updateTargetFields);
+    updateTargetFields();
+
+    // Form validation
+    function validateForm() {
+        let isValid = true;
+        const errors = [];
+
+        // Clear previous error states
+        document.querySelectorAll('.form-control').forEach(el => {
+            el.classList.remove('error');
+        });
+
+        // Validate title
+        if (!titleField.value.trim()) {
+            titleField.classList.add('error');
+            errors.push('Title is required');
+            isValid = false;
+        }
+
+        // Validate content
+        if (!contentField.value.trim()) {
+            contentField.classList.add('error');
+            errors.push('Content is required');
+            isValid = false;
+        }
+
+        // Validate course selection
+        if (targetAudience.value === 'course') {
+            const courseSelect = document.getElementById('courseId');
+            if (!courseSelect.value) {
+                courseSelect.classList.add('error');
+                errors.push('Please select a course');
+                isValid = false;
+            }
+        }
+
+        // Validate semester selection
+        if (targetAudience.value === 'semester') {
+            const semesterSelect = document.getElementById('semester');
+            if (!semesterSelect.value) {
+                semesterSelect.classList.add('error');
+                errors.push('Please select a semester');
+                isValid = false;
+            }
+        }
+
+        if (!isValid) {
+            alert('Please fix the following errors:\n\n' + errors.join('\n'));
+        }
+
+        return isValid;
+    }
+
+    // Form submission
+    form.addEventListener('submit', function(e) {
+        if (!validateForm()) {
+            e.preventDefault();
+            return;
+        }
+
+        // Show loading state
+        submitBtn.disabled = true;
+        submitBtn.classList.add('loading');
+    });
+
+    // Remove error class on input
+    document.querySelectorAll('.form-control').forEach(field => {
+        field.addEventListener('input', function() {
+            this.classList.remove('error');
+        });
+    });
+
+    // Auto-hide flash messages after 5 seconds
+    setTimeout(function() {
+        const alerts = document.querySelectorAll('.alert-message');
+        alerts.forEach(alert => {
+            alert.style.transition = 'opacity 0.5s ease';
+            alert.style.opacity = '0';
+            setTimeout(() => alert.remove(), 500);
+        });
+    }, 5000);
+</script>
+
+{% endblock %}

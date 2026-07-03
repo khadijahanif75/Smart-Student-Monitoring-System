@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter CGPA - Student</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+        }
+        
+        .card {
+            background: #2d3748;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h2 {
+            color: #e2e8f0;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #a0aec0;
+            font-size: 14px;
+        }
+        
+        .info-box {
+            background: #1a202c;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-box strong {
+            color: #63b3ed;
+        }
+        
+        .info-box p {
+            color: #cbd5e0;
+            margin: 5px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #4a5568;
+            border-radius: 8px;
+            background: #1a202c;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(124, 111, 214, 0.4);
+        }
+        
+        .formula-box {
+            background: #2c5282;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .formula-box p {
+            color: #bee3f8;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h2>📊 Enter Previous Semester CGPA</h2>
+                <p>Input your CGPA to calculate percentage</p>
+            </div>
+            
+            <div class="info-box">
+                <p><strong>Current Semester:</strong> {{ student.current_semester }}</p>
+                <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+            </div>
+            
+            <form method="POST">
+                <div class="form-group">
+                    <label for="previous_semester">Select Previous Semester</label>
+                    <select name="previous_semester" id="previous_semester" required>
+                        <option value="">-- Select Semester --</option>
+                        {% for i in range(1, student.current_semester) %}
+                        <option value="{{ i }}">Semester {{ i }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cgpa">Enter CGPA (0.0 - 4.0)</label>
+                    <input 
+                        type="number" 
+                        name="cgpa" 
+                        id="cgpa" 
+                        min="0" 
+                        max="4" 
+                        step="0.01" 
+                        placeholder="e.g., 3.50"
+                        required
+                    >
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    ✅ Save CGPA
+                </button>
+                
+                <a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary">
+                    ← Back to Dashboard
+                </a>
+            </form>
+        </div>
+    </div>
+    
+    <script id="flash-data" type="application/json">
+        {{ get_flashed_messages(with_categories=true) | tojson }}
+    </script>
+    
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            const rawData = document.getElementById('flash-data').textContent;
+            const messages = JSON.parse(rawData);
+
+            messages.forEach(function (item) {
+                const category = item[0];
+                const message = item[1];
+                alert(message);
+            });
+        });
+    </script>
+</body>
+</html>

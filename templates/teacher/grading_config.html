@@ -1,0 +1,446 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .grading-container {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 2rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .page-title i {
+        color: #8b5cf6;
+        margin-right: 0.5rem;
+    }
+
+    .btn-back {
+        background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .btn-back:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+    }
+
+    .grading-card {
+        background: #1e293b;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        border: 1px solid #334155;
+        margin-bottom: 2rem;
+    }
+
+    .section-title {
+        color: white;
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 2px solid #8b5cf6;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .section-title i {
+        color: #8b5cf6;
+    }
+
+    .grading-methods {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .method-card {
+        background: #0f172a;
+        border: 3px solid #334155;
+        border-radius: 15px;
+        padding: 2rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        height: 100%;
+        position: relative;
+    }
+
+    .method-card:hover {
+        border-color: #8b5cf6;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(139, 92, 246, 0.2);
+    }
+
+    .method-card.selected {
+        border-color: #8b5cf6;
+        background: rgba(139, 92, 246, 0.15);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+    }
+
+    .method-card i {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .method-card.absolute i {
+        color: #8b5cf6;
+    }
+
+    .method-card.relative i {
+        color: #06b6d4;
+    }
+
+    .method-card h3 {
+        color: white;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+    }
+
+    .method-card p {
+        color: #cbd5e1;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        color: #cbd5e1;
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-group label i {
+        color: #8b5cf6;
+        margin-right: 0.3rem;
+        width: 20px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.9rem 1.2rem;
+        background: #0f172a;
+        border: 2px solid #334155;
+        border-radius: 10px;
+        color: white;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 1rem;
+        background: #0f172a;
+        border-radius: 10px;
+        border: 2px solid #334155;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .checkbox-group:hover {
+        border-color: #8b5cf6;
+        background: rgba(139, 92, 246, 0.05);
+    }
+
+    .checkbox-group input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: #8b5cf6;
+    }
+
+    .checkbox-group label {
+        margin: 0;
+        cursor: pointer;
+        user-select: none;
+        color: #cbd5e1;
+    }
+
+    .info-box {
+        background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        border-radius: 12px;
+        padding: 1.2rem;
+        margin-bottom: 1.5rem;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .info-box i {
+        font-size: 2rem;
+        opacity: 0.9;
+    }
+
+    .info-box p {
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .comparison-table {
+        background: #0f172a;
+        border-radius: 12px;
+        overflow: hidden;
+        margin: 1.5rem 0;
+    }
+
+    .comparison-table table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .comparison-table th {
+        background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        color: white;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+    }
+
+    .comparison-table td {
+        padding: 1rem;
+        color: #cbd5e1;
+        border-bottom: 1px solid #334155;
+    }
+
+    .comparison-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .comparison-table td:first-child {
+        color: white;
+        font-weight: 600;
+    }
+
+    .btn-save {
+        width: 100%;
+        padding: 1.2rem;
+        background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .btn-save:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(139, 92, 246, 0.5);
+        background: linear-gradient(135deg, #a78bfa, #c4b5fd);
+    }
+
+    .help-text {
+        color: #94a3b8;
+        font-size: 0.85rem;
+        margin-top: 0.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .help-text i {
+        color: #8b5cf6;
+    }
+
+    @media (max-width: 768px) {
+        .grading-methods {
+            grid-template-columns: 1fr;
+        }
+
+        .grading-card {
+            padding: 1.5rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<div class="grading-container">
+    <a href="{{ url_for('teacher_dashboard') }}" class="btn-back">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <h1 class="page-title">
+        <i class="fas fa-chart-bar"></i> Grading Configuration
+    </h1>
+
+    <div class="grading-card">
+        <div class="section-title">
+            <i class="fas fa-cog"></i> Choose Grading Method
+        </div>
+
+        <div class="info-box">
+            <i class="fas fa-lightbulb"></i>
+            <p>
+                <strong>Select your preferred grading method.</strong> Absolute grading uses fixed percentages, 
+                while relative grading adjusts based on class performance (bell curve).
+            </p>
+        </div>
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="grading-methods">
+                <div class="method-card absolute selected" data-method="absolute">
+                    <i class="fas fa-ruler"></i>
+                    <h3>Absolute Grading</h3>
+                    <p>Fixed percentage scale. 90%+ = A, 80-89% = B, etc. Fair and predictable.</p>
+                </div>
+
+                <div class="method-card relative" data-method="relative">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Relative Grading</h3>
+                    <p>Bell curve distribution. Top 10% get A+, next 20% get A, etc. Competitive.</p>
+                </div>
+            </div>
+            
+            <input type="hidden" name="grading_method" id="gradingMethodInput" value="absolute">
+
+            <div class="form-group">
+                {{ form.passing_marks.label }}
+                {{ form.passing_marks(class="form-control", placeholder="60", min="0", max="100") }}
+                <div class="help-text">
+                    <i class="fas fa-percentage"></i>
+                    <span>Minimum percentage required to pass (typically 60%)</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    {{ form.apply_to_all_courses(id="applyAll") }}
+                    {{ form.apply_to_all_courses.label }}
+                </div>
+                <div class="help-text" style="margin-top: 0.5rem;">
+                    <i class="fas fa-book-open"></i>
+                    <span>This will update grading method for all your courses</span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-save">
+                <i class="fas fa-save"></i> Save Configuration
+            </button>
+        </form>
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="grading-card">
+        <div class="section-title">
+            <i class="fas fa-balance-scale"></i> Grading Methods Comparison
+        </div>
+
+        <div class="comparison-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Absolute</th>
+                        <th>Relative</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Grade Calculation</td>
+                        <td>Fixed percentage ranges</td>
+                        <td>Based on class ranking</td>
+                    </tr>
+                    <tr>
+                        <td>Fairness</td>
+                        <td>Same standards for all</td>
+                        <td>Competitive distribution</td>
+                    </tr>
+                    <tr>
+                        <td>Best For</td>
+                        <td>Standard courses</td>
+                        <td>Large competitive classes</td>
+                    </tr>
+                    <tr>
+                        <td>Student Impact</td>
+                        <td>Predictable outcomes</td>
+                        <td>Encourages excellence</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-box" style="background: linear-gradient(135deg, #06b6d4, #22d3ee);">
+            <i class="fas fa-info-circle"></i>
+            <p>
+                <strong>Recommendation:</strong> Use absolute grading for most courses. 
+                Relative grading is best for large classes with consistent difficulty.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Grading method selection
+    const methodCards = document.querySelectorAll('.method-card');
+    const gradingMethodInput = document.getElementById('gradingMethodInput');
+
+    methodCards.forEach(card => {
+        card.addEventListener('click', function() {
+            // Remove selected class from all cards
+            methodCards.forEach(c => c.classList.remove('selected'));
+            
+            // Add selected class to clicked card
+            this.classList.add('selected');
+            
+            // Update hidden input value
+            gradingMethodInput.value = this.dataset.method;
+        });
+    });
+</script>
+
+{% endblock %}

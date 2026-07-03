@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+{% block title %}Student Registration - SSMS{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+    }
+    
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-align: center;
+        margin: 2rem 0;
+    }
+    
+    .register-container {
+        background: #272C39;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        max-width: 900px;
+        margin: 0 auto 3rem;
+    }
+    
+    .register-header {
+        background: #7269E3;
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .register-header h2 {
+        color: white;
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin: 0;
+    }
+    
+    .register-body {
+        padding: 2.5rem;
+    }
+    
+    .form-label {
+        color: #b8bcc8 !important;
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+    
+    .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    
+    .form-control,
+    .form-select {
+        background: #3d4463 !important;
+        border: 1px solid #4a5174 !important;
+        border-radius: 10px !important;
+        color: #b8bcc8 !important;
+        padding: 0.85rem 1rem !important;
+    }
+    
+    .form-control:focus,
+    .form-select:focus {
+        background: #424866 !important;
+        border-color: #7269E3 !important;
+        box-shadow: none !important;
+    }
+    
+    .form-control::placeholder {
+        color: #6b7299;
+    }
+    
+    .form-select {
+        cursor: pointer;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237269E3' d='M6 9L1 4h10z'/%3E%3C/svg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 1rem center !important;
+    }
+    
+    .form-select option {
+        background: #3d4463;
+        color: #b8bcc8;
+    }
+    
+    .toggle-password {
+        position: absolute;
+        right: 1rem;
+        color: #7269E3;
+        cursor: pointer;
+        font-size: 1rem;
+        z-index: 10;
+        transition: color 0.3s ease;
+    }
+    
+    .toggle-password:hover {
+        color: #8379e8;
+    }
+    
+    .btn-success {
+        background: #98DEA3 !important;
+        color: #1a1d35 !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 1rem !important;
+        font-weight: 600 !important;
+        font-size: 1.1rem !important;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(152, 222, 163, 0.4);
+        background: #a8e8b3 !important;
+    }
+    
+    .text-danger {
+        color: #ff6b6b !important;
+        display: block;
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+    }
+    
+    .text-muted {
+        color: #7b8199 !important;
+        font-size: 0.85rem;
+        display: block;
+        margin-top: 0.25rem;
+    }
+    
+    .btn-link {
+        color: #7269E3 !important;
+        text-decoration: none !important;
+        font-weight: 500;
+    }
+    
+    .btn-link:hover {
+        color: #8379e8 !important;
+        text-decoration: underline !important;
+    }
+    
+    .login-link {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #3d4463;
+    }
+
+    /* ⭐ NEW: Warning Box for Removed Fields */
+    .info-box {
+        background: rgba(114, 105, 227, 0.15);
+        border: 1px solid rgba(114, 105, 227, 0.3);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        color: #b8bcc8;
+        font-size: 0.9rem;
+    }
+
+    .info-box i {
+        color: #7269E3;
+        margin-right: 0.5rem;
+    }
+</style>
+
+<h1 class="page-title">Student Registration</h1>
+
+<div class="register-container">
+    <div class="register-header">
+        <h2>Register to Access SSMS</h2>
+    </div>
+
+    <div class="register-body">
+        <!-- ⭐ NEW: Info Box -->
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <!-- Row 1: Student ID + Email -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    {{ form.student_id.label(class="form-label") }}
+                    {{ form.student_id(class="form-control" + (" is-invalid" if form.student_id.errors else ""), placeholder="e.g., S001") }}
+                    {% if form.student_id.errors %}
+                        <small class="text-danger">{{ form.student_id.errors[0] }}</small>
+                    {% else %}
+                        <small class="text-muted">This will be your login username</small>
+                    {% endif %}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form.email.label(class="form-label") }}
+                    {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), type="email", placeholder="your.email@example.com") }}
+                    {% if form.email.errors %}
+                        <small class="text-danger">{{ form.email.errors[0] }}</small>
+                    {% else %}
+                        <small class="text-muted">
+                            <i class="fas fa-lock"></i> Required for password reset
+                        </small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Row 2: Password + Confirm Password -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    {{ form.password.label(class="form-label") }}
+                    <div class="input-wrapper">
+                        {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), id="password", placeholder="Min 6 characters") }}
+                        <i class="fas fa-eye toggle-password" id="togglePassword1"></i>
+                    </div>
+                    {% if form.password.errors %}
+                        <small class="text-danger">{{ form.password.errors[0] }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form.confirm_password.label(class="form-label") }}
+                    <div class="input-wrapper">
+                        {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""), id="confirm_password", placeholder="Re-enter password") }}
+                        <i class="fas fa-eye toggle-password" id="togglePassword2"></i>
+                    </div>
+                    {% if form.confirm_password.errors %}
+                        <small class="text-danger">{{ form.confirm_password.errors[0] }}</small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- ⭐ NEW: Row 3: Current Semester + Section -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    {{ form.current_semester.label(class="form-label") }}
+                    {{ form.current_semester(class="form-select") }}
+                    <small class="text-muted">
+                        <i class="fas fa-book-open"></i> Select your current semester
+                    </small>
+                </div>
+                <div class="col-md-6">
+                    {{ form.section.label(class="form-label") }}
+                    {{ form.section(class="form-select") }}
+                    <small class="text-muted">
+                        <i class="fas fa-users"></i> Optional - Can be updated later
+                    </small>
+                </div>
+            </div>
+
+            <!-- Row 4: Gender + Parental Education -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    {{ form.gender.label(class="form-label") }}
+                    {{ form.gender(class="form-select") }}
+                </div>
+                <div class="col-md-6">
+                    {{ form.parental_edu.label(class="form-label") }}
+                    {{ form.parental_edu(class="form-select") }}
+                    <small class="text-muted">None = No formal education</small>
+                </div>
+            </div>
+
+            <!-- Row 5: Extracurricular ONLY -->
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    {{ form.extracurricular.label(class="form-label") }}
+                    {{ form.extracurricular(class="form-select") }}
+                    <small class="text-muted">Do you participate in sports, clubs, or other activities?</small>
+                </div>
+            </div>
+
+            <div class="d-grid">
+                {{ form.submit(class="btn btn-success btn-lg") }}
+            </div>
+        </form>
+
+        <div class="login-link text-center">
+            <p style="color:#b8bcc8">
+                Already have an account? 
+                <a href="/login" class="btn-link">Login here</a>
+            </p>
+        </div>
+
+        <div class="mt-3">
+            <small class="text-muted">
+                <i class="fas fa-info-circle"></i> 
+                <strong>Note:</strong> Your registration will be reviewed by admin before approval.
+            </small><br>
+            <small class="text-muted">
+                <i class="fas fa-envelope"></i> 
+                <strong>Important:</strong> Provide a valid email for password reset functionality.
+            </small>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Toggle password visibility for password field
+    const togglePassword1 = document.getElementById('togglePassword1');
+    const passwordInput = document.getElementById('password');
+
+    if (togglePassword1 && passwordInput) {
+        togglePassword1.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    }
+
+    // Toggle password visibility for confirm password field
+    const togglePassword2 = document.getElementById('togglePassword2');
+    const confirmPasswordInput = document.getElementById('confirm_password');
+
+    if (togglePassword2 && confirmPasswordInput) {
+        togglePassword2.addEventListener('click', function() {
+            const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPasswordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,399 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .announcements-container {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .page-title i {
+        color: #8b5cf6;
+    }
+
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 1rem;
+        padding: 0.8rem 1.5rem;
+        background: #1e293b;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        border: 1px solid #334155;
+    }
+
+    .btn-back:hover {
+        color: white;
+        background: #334155;
+        transform: translateX(-5px);
+        text-decoration: none;
+    }
+
+    .filter-section {
+        background: #1e293b;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        border: 1px solid #334155;
+    }
+
+    .filter-buttons {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        padding: 0.8rem 1.5rem;
+        border: 2px solid #334155;
+        background: #0f172a;
+        border-radius: 10px;
+        color: #94a3b8;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .filter-btn:hover {
+        background: #1e293b;
+        color: white;
+    }
+
+    .filter-btn.active {
+        background: #8b5cf6;
+        border-color: #8b5cf6;
+        color: white;
+    }
+
+    .announcements-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .announcement-card {
+        background: #1e293b;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        border: 1px solid #334155;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .announcement-card::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 5px;
+    }
+
+    .announcement-card.urgent::before {
+        background: #ef4444;
+    }
+
+    .announcement-card.high::before {
+        background: #f59e0b;
+    }
+
+    .announcement-card.normal::before {
+        background: #8b5cf6;
+    }
+
+    .announcement-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .announcement-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .announcement-title {
+        color: white;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin: 0;
+        flex: 1;
+    }
+
+    .priority-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        white-space: nowrap;
+    }
+
+    .priority-badge.urgent {
+        background: rgba(239, 68, 68, 0.2);
+        color: #ef4444;
+        border: 2px solid #ef4444;
+    }
+
+    .priority-badge.high {
+        background: rgba(245, 158, 11, 0.2);
+        color: #f59e0b;
+        border: 2px solid #f59e0b;
+    }
+
+    .priority-badge.normal {
+        background: rgba(139, 92, 246, 0.2);
+        color: #8b5cf6;
+        border: 2px solid #8b5cf6;
+    }
+
+    .announcement-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+        color: #94a3b8;
+        font-size: 0.9rem;
+    }
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .meta-item i {
+        color: #8b5cf6;
+    }
+
+    .announcement-content {
+        color: #cbd5e1;
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        background: #0f172a;
+        border-radius: 10px;
+    }
+
+    .result-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1rem;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .no-announcements {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: #1e293b;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        border: 1px solid #334155;
+    }
+
+    .no-announcements i {
+        font-size: 4rem;
+        color: #8b5cf6;
+        margin-bottom: 1.5rem;
+        display: block;
+    }
+
+    .no-announcements h3 {
+        color: white;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .no-announcements p {
+        color: #94a3b8;
+        font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .page-title {
+            font-size: 2rem;
+        }
+
+        .announcement-header {
+            flex-direction: column;
+        }
+
+        .filter-buttons {
+            flex-direction: column;
+        }
+
+        .filter-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<div class="announcements-container">
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="fas fa-bullhorn"></i> Announcements
+        </h1>
+        <a href="{{ url_for('student_dashboard') }}" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="filter-section">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">
+                <i class="fas fa-list"></i> All Announcements
+            </button>
+            <button class="filter-btn" data-filter="urgent">
+                <i class="fas fa-exclamation-circle"></i> Urgent Only
+            </button>
+            <button class="filter-btn" data-filter="high">
+                <i class="fas fa-exclamation-triangle"></i> High Priority
+            </button>
+            <button class="filter-btn" data-filter="results">
+                <i class="fas fa-trophy"></i> Results
+            </button>
+        </div>
+    </div>
+
+    <div class="announcements-list">
+        {% if announcements %}
+            {% for announcement in announcements %}
+            <div class="announcement-card {{ announcement.priority }}" 
+                 data-priority="{{ announcement.priority }}" 
+                 data-is-result="{{ announcement.is_result_announcement }}">
+                
+                <div class="announcement-header">
+                    <h2 class="announcement-title">{{ announcement.title }}</h2>
+                    <span class="priority-badge {{ announcement.priority }}">
+                        {% if announcement.priority == 'urgent' %}
+                            <i class="fas fa-exclamation-circle"></i> URGENT
+                        {% elif announcement.priority == 'high' %}
+                            <i class="fas fa-exclamation-triangle"></i> HIGH
+                        {% else %}
+                            <i class="fas fa-info-circle"></i> NORMAL
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="announcement-meta">
+                    {% if announcement.teacher %}
+                    <span class="meta-item">
+                        <i class="fas fa-user-tie"></i>
+                        {{ announcement.teacher.username }}
+                    </span>
+                    {% endif %}
+                    {% if announcement.course %}
+                    <span class="meta-item">
+                        <i class="fas fa-book"></i>
+                        {{ announcement.course.course_name }}
+                    </span>
+                    {% endif %}
+                    <span class="meta-item">
+                        <i class="fas fa-clock"></i>
+                        {{ announcement.created_at.strftime('%B %d, %Y at %I:%M %p') }}
+                    </span>
+                </div>
+
+                <div class="announcement-content">
+                    {{ announcement.content }}
+                </div>
+
+                {% if announcement.is_result_announcement %}
+                <div>
+                    <span class="result-badge">
+                        <i class="fas fa-trophy"></i> Result Announcement
+                    </span>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-announcements">
+                <i class="fas fa-inbox"></i>
+                <h3>No Announcements Yet</h3>
+                <p>Check back later for updates from your teachers!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const announcementCards = document.querySelectorAll('.announcement-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filter = btn.dataset.filter;
+
+            announcementCards.forEach(card => {
+                if (filter === 'all') {
+                    card.style.display = 'block';
+                } else if (filter === 'results') {
+                    card.style.display = card.dataset.isResult === 'True' ? 'block' : 'none';
+                } else {
+                    card.style.display = card.dataset.priority === filter ? 'block' : 'none';
+                }
+            });
+        });
+    });
+</script>
+
+{% endblock %}

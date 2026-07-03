@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 3rem;
+        font-weight: 700;
+        text-align: center;
+        margin: 3rem 0 2rem;
+        text-shadow:
+            0 3px 4px rgba(255,255,255,0.35),
+            0 8px 10px rgba(255,255,255,0.25),
+            0 15px 25px rgba(255,255,255,0.18);
+        background: linear-gradient(135deg, #7269E3, #A783A6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .analytics-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    .chart-section {
+        background: #272C39;
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 3rem;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        border: 1px solid #3d4463;
+        transition: all 0.3s ease;
+    }
+
+    .chart-section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 25px 70px rgba(114, 105, 227, 0.2);
+    }
+
+    .chart-title {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #7269E3;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .chart-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 35px;
+        height: 35px;
+        background: linear-gradient(135deg, #7269E3, #9F7AEA);
+        border-radius: 50%;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .chart-wrapper {
+        background: #2d3250;
+        border-radius: 15px;
+        padding: 1.5rem;
+        min-height: 500px;
+    }
+
+    .stats-badge {
+        display: inline-block;
+        background: #7269E3;
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        margin-left: auto;
+    }
+
+    .back-button-container {
+        text-align: center;
+        margin: 3rem 0;
+    }
+
+    .back-button {
+        background: #7269E3;
+        color: white;
+        padding: 1rem 3rem;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+        background: #8379e8;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(114, 105, 227, 0.4);
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .page-title {
+            font-size: 2rem;
+        }
+
+        .chart-section {
+            padding: 1.5rem;
+        }
+
+        .chart-wrapper {
+            padding: 1rem;
+            min-height: 400px;
+        }
+
+        .stats-badge {
+            margin-left: 0;
+            margin-top: 0.5rem;
+        }
+    }
+</style>
+
+<div class="analytics-container">
+    <h1 class="page-title">Advanced Analytics Dashboard</h1>
+
+    <!-- Chart 1 -->
+    <div class="chart-section">
+        <div class="chart-title">
+            <span class="chart-number">1</span>
+            Study Hours vs Final Exam Score
+            <span class="stats-badge">Correlation Analysis</span>
+        </div>
+        <div class="chart-wrapper">
+            {{ plot1 | safe }}
+        </div>
+    </div>
+
+    <!-- Chart 2 -->
+    <div class="chart-section">
+        <div class="chart-title">
+            <span class="chart-number">2</span>
+            Final Score Distribution by Gender
+            <span class="stats-badge">Comparative Analysis</span>
+        </div>
+        <div class="chart-wrapper">
+            {{ plot2 | safe }}
+        </div>
+    </div>
+
+    <!-- Chart 3 -->
+    <div class="chart-section">
+        <div class="chart-title">
+            <span class="chart-number">3</span>
+            Impact of Parental Education Level
+            <span class="stats-badge">Performance Metrics</span>
+        </div>
+        <div class="chart-wrapper">
+            {{ plot3 | safe }}
+        </div>
+    </div>
+
+    <div class="back-button-container">
+        <a href="/admin/dashboard" class="back-button">← Back to Dashboard</a>
+    </div>
+</div>
+
+{% endblock %}

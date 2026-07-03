@@ -1,0 +1,526 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 2rem 0 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 0 2rem;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        margin: 0;
+    }
+
+    .back-button {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .back-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(124, 111, 214, 0.4);
+    }
+
+    .attendance-container {
+        background: #272C39;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        max-width: 1200px;
+        margin: 0 auto 3rem;
+        border: 1px solid #3d4463;
+    }
+
+    .attendance-header {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+        padding: 1.5rem 2rem;
+        text-align: center;
+    }
+
+    .attendance-header h2 {
+        color: white;
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .attendance-body {
+        padding: 2.5rem;
+    }
+
+    .date-selector {
+        background: #2d3250;
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        border: 1px solid #3d4463;
+    }
+
+    .form-label {
+        color: #b8bcc8 !important;
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-control {
+        background: #3d4463 !important;
+        border: 1px solid #4a5174 !important;
+        border-radius: 10px !important;
+        color: #b8bcc8 !important;
+        padding: 0.85rem 1rem !important;
+        font-size: 1rem !important;
+    }
+
+    .form-control:focus {
+        background: #424866 !important;
+        border-color: #7269E3 !important;
+        box-shadow: 0 0 0 3px rgba(114, 105, 227, 0.2) !important;
+    }
+
+    .info-alert {
+        background: #2d3250;
+        border-left: 4px solid #17A2B8;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .info-alert strong {
+        color: white;
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .info-alert ul {
+        color: #b8bcc8;
+        margin: 0.5rem 0 0 1.5rem;
+        padding: 0;
+    }
+
+    .info-alert li {
+        margin: 0.3rem 0;
+    }
+
+    .quick-actions {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .quick-action-btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-mark-present {
+        background: #98DEA3;
+        color: #1a1d35;
+    }
+
+    .btn-mark-present:hover {
+        background: #a8e8b3;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(152, 222, 163, 0.4);
+    }
+
+    .btn-mark-absent {
+        background: #FF6B6B;
+        color: white;
+    }
+
+    .btn-mark-absent:hover {
+        background: #ff5252;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+        background: #2d3250;
+        border-radius: 15px;
+        padding: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+    }
+
+    .custom-table thead {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+    }
+
+    .custom-table thead th {
+        padding: 1.2rem 1rem;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: white;
+        border: none;
+    }
+
+    .custom-table thead th.text-center {
+        text-align: center;
+    }
+
+    .custom-table tbody tr {
+        background: #2d3250;
+        border-bottom: 1px solid #3d4463;
+        transition: all 0.2s ease;
+    }
+
+    .custom-table tbody tr:hover {
+        background: #363b5e;
+    }
+
+    .custom-table tbody td {
+        padding: 1rem;
+        color: #9ca3af;
+        font-size: 0.9rem;
+        border: none;
+    }
+
+    .custom-table tbody td:first-child {
+        color: white;
+        font-weight: 700;
+    }
+
+    .email-cell {
+        color: #7269E3 !important;
+        font-size: 0.85rem;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+    }
+
+    .btn-check {
+        display: none;
+    }
+
+    .btn-outline-success,
+    .btn-outline-danger,
+    .btn-outline-warning {
+        padding: 0.6rem 1rem;
+        border: 2px solid;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: transparent;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .btn-outline-success {
+        border-color: #98DEA3;
+        color: #98DEA3;
+    }
+
+    .btn-check:checked + .btn-outline-success {
+        background: #98DEA3;
+        color: #1a1d35;
+    }
+
+    .btn-outline-danger {
+        border-color: #FF6B6B;
+        color: #FF6B6B;
+    }
+
+    .btn-check:checked + .btn-outline-danger {
+        background: #FF6B6B;
+        color: white;
+    }
+
+    .btn-outline-warning {
+        border-color: #FDB022;
+        color: #FDB022;
+    }
+
+    .btn-check:checked + .btn-outline-warning {
+        background: #FDB022;
+        color: #1a1d35;
+    }
+
+    .submit-section {
+        display: grid;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .btn-submit {
+        background: #98DEA3 !important;
+        color: #1a1d35 !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 1rem !important;
+        font-weight: 600 !important;
+        font-size: 1.1rem !important;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(152, 222, 163, 0.4);
+        background: #a8e8b3 !important;
+    }
+
+    .btn-cancel {
+        background: #4a5174 !important;
+        color: #b8bcc8 !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 1rem !important;
+        font-weight: 600 !important;
+        font-size: 1rem !important;
+        transition: all 0.3s ease;
+        text-decoration: none !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .btn-cancel:hover {
+        background: #555c82 !important;
+        color: white !important;
+        transform: translateY(-2px);
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 3rem;
+        color: #b8bcc8;
+        background: #2d3250;
+        border-radius: 15px;
+    }
+
+    .no-data i {
+        font-size: 3rem;
+        color: #FDB022;
+        display: block;
+        margin-bottom: 1rem;
+    }
+
+    .no-data h4 {
+        color: white;
+        margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .quick-actions {
+            flex-direction: column;
+        }
+
+        .quick-action-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-group {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <h1 class="page-title">
+        <i class="fas fa-user-check"></i> Mark Attendance
+    </h1>
+    <a href="{{ url_for('teacher_course_detail', course_id=course.id) }}" class="back-button">
+        <i class="fas fa-arrow-left"></i> Back to Course
+    </a>
+</div>
+
+<div class="attendance-container">
+    <div class="attendance-header">
+        <h2>
+            <i class="fas fa-clipboard-check"></i>
+            Mark Attendance - {{ course.course_code }}
+        </h2>
+    </div>
+
+    <div class="attendance-body">
+        {% if students %}
+        <form method="POST">
+            <div class="date-selector">
+                <label for="attendance_date" class="form-label">
+                    <i class="fas fa-calendar-alt"></i>
+                    Select Date:
+                </label>
+                <input type="date" 
+                       id="attendance_date" 
+                       name="attendance_date" 
+                       class="form-control" 
+                       value="{{ today }}" 
+                       required>
+            </div>
+            
+            <div class="info-alert">
+                <strong><i class="fas fa-info-circle"></i> Instructions:</strong>
+                <ul>
+                    <li>Select the date for which you want to mark attendance</li>
+                    <li>Mark each student as Present, Absent, or Late</li>
+                    <li>Click "Submit Attendance" when done</li>
+                </ul>
+            </div>
+            
+            <div class="quick-actions">
+                <button type="button" class="quick-action-btn btn-mark-present" id="markAllPresent">
+                    <i class="fas fa-check-circle"></i> Mark All Present
+                </button>
+                <button type="button" class="quick-action-btn btn-mark-absent" id="markAllAbsent">
+                    <i class="fas fa-times-circle"></i> Mark All Absent
+                </button>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student ID</th>
+                            <th>Email</th>
+                            <th class="text-center">Attendance Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td><strong>{{ loop.index }}</strong></td>
+                            <td><strong>{{ student.student_id }}</strong></td>
+                            <td>
+                                <span class="email-cell">
+                                    <i class="fas fa-envelope"></i> {{ student.email }}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group" role="group">
+                                    <input type="radio" 
+                                           class="btn-check" 
+                                           name="attendance_{{ student.id }}" 
+                                           id="present_{{ student.id }}" 
+                                           value="present"
+                                           checked>
+                                    <label class="btn-outline-success" for="present_{{ student.id }}">
+                                        <i class="fas fa-check-circle"></i> Present
+                                    </label>
+                                    
+                                    <input type="radio" 
+                                           class="btn-check" 
+                                           name="attendance_{{ student.id }}" 
+                                           id="absent_{{ student.id }}" 
+                                           value="absent">
+                                    <label class="btn-outline-danger" for="absent_{{ student.id }}">
+                                        <i class="fas fa-times-circle"></i> Absent
+                                    </label>
+                                    
+                                    <input type="radio" 
+                                           class="btn-check" 
+                                           name="attendance_{{ student.id }}" 
+                                           id="late_{{ student.id }}" 
+                                           value="late">
+                                    <label class="btn-outline-warning" for="late_{{ student.id }}">
+                                        <i class="fas fa-clock"></i> Late
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="submit-section">
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-check-circle"></i> Submit Attendance
+                </button>
+                <a href="{{ url_for('teacher_course_detail', course_id=course.id) }}" 
+                   class="btn-cancel">
+                   <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+        {% else %}
+        <div class="no-data">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h4>No Students Registered!</h4>
+            <p>There are no students registered in this course yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('markAllPresent').onclick = function() {
+        document.querySelectorAll('input[type="radio"][value="present"]').forEach(radio => {
+            radio.checked = true;
+        });
+    };
+    
+    document.getElementById('markAllAbsent').onclick = function() {
+        document.querySelectorAll('input[type="radio"][value="absent"]').forEach(radio => {
+            radio.checked = true;
+        });
+    };
+});
+</script>
+{% endblock %}

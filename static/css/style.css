@@ -1,0 +1,8 @@
+.form-label,
+.form-label i,
+.form-group small,
+.form-group small i,
+.form-select,
+.form-control {
+    color: #b0b0b0 !important;
+}

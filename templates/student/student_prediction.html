@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .page-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #3d4463;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .btn-back {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-back:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .prediction-form {
+        background: linear-gradient(135deg, #2d3250, #363b5e);
+        padding: 2.5rem;
+        border-radius: 15px;
+        border: 2px solid #3d4463;
+    }
+
+    .form-group {
+        margin-bottom: 1.8rem;
+    }
+
+    .form-label {
+        color: white;
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-bottom: 0.7rem;
+        display: block;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1rem;
+        border: 2px solid #3d4463;
+        border-radius: 10px;
+        background: #1a1d35;
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        background: #272C39;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+
+    .form-hint {
+        color: #9ca3af;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+        display: block;
+    }
+
+    .btn-predict {
+        width: 100%;
+        padding: 1.2rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.15rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+    }
+
+    .btn-predict:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+    }
+
+    .prediction-result {
+        background: linear-gradient(135deg, #2d3250, #363b5e);
+        border-radius: 15px;
+        padding: 3rem 2rem;
+        margin-top: 2rem;
+        text-align: center;
+        border: 3px solid;
+        animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .prediction-result.excellent {
+        border-color: #667eea;
+    }
+
+    .prediction-result.good {
+        border-color: #7c6fd6;
+    }
+
+    .prediction-result.warning {
+        border-color: #9b8ce8;
+    }
+
+    .prediction-result.danger {
+        border-color: #764ba2;
+    }
+
+    .prediction-result h4 {
+        color: white;
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+    }
+
+    .prediction-score {
+        font-size: 4rem;
+        font-weight: 800;
+        margin: 1rem 0;
+    }
+
+    .prediction-result.excellent .prediction-score {
+        color: #667eea;
+    }
+
+    .prediction-result.good .prediction-score {
+        color: #7c6fd6;
+    }
+
+    .prediction-result.warning .prediction-score {
+        color: #9b8ce8;
+    }
+
+    .prediction-result.danger .prediction-score {
+        color: #764ba2;
+    }
+
+    .prediction-message {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #b8bcc8;
+        margin-top: 1rem;
+    }
+
+    .info-box {
+        background: linear-gradient(135deg, #2d3250, #363b5e);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border-left: 4px solid #667eea;
+        margin-top: 2rem;
+    }
+
+    .info-box h4 {
+        color: white;
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .info-box p {
+        color: #9ca3af;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .prediction-score {
+            font-size: 3rem;
+        }
+    }
+</style>
+
+<div class="page-container">
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="fas fa-chart-line"></i>
+            Performance Prediction
+        </h1>
+        <a href="{{ url_for('student_dashboard') }}" class="btn-back">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="prediction-form">
+        <form method="POST" action="{{ url_for('student_prediction') }}">
+            <div class="form-group">
+                <label class="form-label">Study Hours per Day</label>
+                <input type="number" step="0.1" min="0" max="24" name="study_hours" 
+                       class="form-control" 
+                       value="{{ request.form.study_hours or current_user.study_hours or 3 }}" required>
+                <small class="form-hint">How many hours do you study daily? (0-24)</small>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Attendance Percentage</label>
+                <input type="number" step="0.1" min="0" max="100" name="attendance" 
+                       class="form-control" 
+                       value="{{ request.form.attendance or current_user.attendance or 85 }}" required>
+                <small class="form-hint">Your class attendance percentage (0-100)</small>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Past Exam Score</label>
+                <input type="number" step="0.1" min="0" max="100" name="past_score" 
+                       class="form-control" 
+                       value="{{ request.form.past_score or current_user.past_scores or 75 }}" required>
+                <small class="form-hint">Your previous exam marks (0-100)</small>
+            </div>
+
+            <button type="submit" class="btn-predict">
+                <i class="fas fa-magic"></i> Predict My Final Score
+            </button>
+        </form>
+
+        {% if prediction is not none %}
+            {% if prediction >= 90 %}
+                <div class="prediction-result excellent">
+                    <h4><i class="fas fa-trophy"></i> Predicted Final Score</h4>
+                    <div class="prediction-score">{{ "%.1f"|format(prediction) }}%</div>
+                    <p class="prediction-message">🎉 Outstanding! A+ Grade Expected!</p>
+                </div>
+            {% elif prediction >= 80 %}
+                <div class="prediction-result excellent">
+                    <h4><i class="fas fa-star"></i> Predicted Final Score</h4>
+                    <div class="prediction-score">{{ "%.1f"|format(prediction) }}%</div>
+                    <p class="prediction-message">⭐ Excellent Performance Expected!</p>
+                </div>
+            {% elif prediction >= 70 %}
+                <div class="prediction-result good">
+                    <h4><i class="fas fa-check-circle"></i> Predicted Final Score</h4>
+                    <div class="prediction-score">{{ "%.1f"|format(prediction) }}%</div>
+                    <p class="prediction-message">👍 Good Job! Keep Going!</p>
+                </div>
+            {% elif prediction >= 60 %}
+                <div class="prediction-result warning">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Predicted Final Score</h4>
+                    <div class="prediction-score">{{ "%.1f"|format(prediction) }}%</div>
+                    <p class="prediction-message">⚠️ Passing, but can improve!</p>
+                </div>
+            {% else %}
+                <div class="prediction-result danger">
+                    <h4><i class="fas fa-times-circle"></i> Predicted Final Score</h4>
+                    <div class="prediction-score">{{ "%.1f"|format(prediction) }}%</div>
+                    <p class="prediction-message">🚨 At Risk! Need More Study!</p>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    <div class="info-box">
+        <h4><i class="fas fa-info-circle"></i> How does this work?</h4>
+        <p>
+            Our AI-powered prediction system analyzes your study hours, attendance, and past performance 
+            to estimate your final score. This helps you understand where you stand and what improvements 
+            you might need to make for better results.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,405 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+    
+    .page-title {
+        color: white;
+        font-size: 3rem;
+        font-weight: 700;
+        text-align: center;
+        margin: 3rem 0;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .stats-row {
+        margin-bottom: 3rem;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        padding: 0 2rem;
+    }
+
+    .stat-card {
+        background: #272C39;
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        color: white;
+        transition: transform 0.3s ease;
+        flex: 1;
+        min-width: 200px;
+        max-width: 250px;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-card.primary {
+        border-top: 4px solid #7269E3;
+    }
+
+    .stat-card.success {
+        border-top: 4px solid #98DEA3;
+    }
+
+    .stat-card.danger {
+        border-top: 4px solid #FF6B6B;
+    }
+
+    .stat-card.warning {
+        border-top: 4px solid #FDB022;
+    }
+    
+    .stat-card.info {
+        border-top: 4px solid #17A2B8;
+    }
+
+    .stat-card h5 {
+        color: #b8bcc8;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        font-weight: 500;
+    }
+
+    .stat-card h2 {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* Button Group Styling */
+    .button-group {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        justify-content: center;
+        margin: 2rem auto 3rem;
+        max-width: 1400px;
+        padding: 0 2rem;
+    }
+
+    .action-button {
+        padding: 1.5rem 2rem;
+        border: none;
+        border-radius: 15px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        min-height: 140px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .action-button i {
+        font-size: 2.5rem;
+    }
+
+    .action-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        transition: left 0.5s;
+    }
+
+    .action-button:hover::before {
+        left: 100%;
+    }
+
+    .btn-pending {
+        background: linear-gradient(135deg, #FDB022, #FDBD3A) !important;
+        color: #1a1d35 !important;
+    }
+
+    .btn-pending:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(253, 176, 34, 0.4);
+    }
+
+    .btn-view-students {
+        background: linear-gradient(135deg, #7269E3, #8379e8) !important;
+        color: white !important;
+    }
+
+    .btn-view-students:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(114, 105, 227, 0.4);
+    }
+    
+    .btn-view-teachers {
+        background: linear-gradient(135deg, #17A2B8, #1BB5CD) !important;
+        color: white !important;
+    }
+
+    .btn-view-teachers:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(23, 162, 184, 0.4);
+    }
+
+    .btn-analytics {
+        background: linear-gradient(135deg, #9F7AEA, #B794F6) !important;
+        color: white !important;
+    }
+
+    .btn-analytics:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(159, 122, 234, 0.4);
+    }
+
+    .btn-ip-tracking {
+        background: linear-gradient(135deg, #FF6B6B, #FF8585) !important;
+        color: white !important;
+    }
+
+    .btn-ip-tracking:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+    }
+
+    .btn-notifications {
+        background: linear-gradient(135deg, #98DEA3, #A8E8B3) !important;
+        color: #1a1d35 !important;
+    }
+
+    .btn-notifications:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(152, 222, 163, 0.4);
+    }
+
+    .section-title {
+        color: white;
+        font-size: 2rem;
+        margin: 4rem 0 2rem;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .quick-stats {
+        background: #272C39;
+        border-radius: 20px;
+        padding: 2rem;
+        margin: 2rem;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        border: 1px solid #3d4463;
+    }
+
+    .quick-stats h3 {
+        color: white;
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+    }
+
+    .quick-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .quick-stat-item {
+        background: #2d3250;
+        padding: 1.5rem;
+        border-radius: 12px;
+        border-left: 4px solid #7269E3;
+    }
+
+    .quick-stat-item h4 {
+        color: #b8bcc8;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .quick-stat-item p {
+        color: white;
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    #live-notification {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 9999;
+        display: none;
+    }
+
+    .notification-alert {
+        background: linear-gradient(135deg, #98DEA3, #a8e8b3);
+        color: #1a1d35;
+        padding: 1.5rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        border: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .notification-alert i {
+        font-size: 1.5rem;
+    }
+
+    @media (max-width: 1200px) {
+        .stats-row {
+            justify-content: center;
+        }
+        
+        .stat-card {
+            min-width: 180px;
+            max-width: 220px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .stats-row {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .stat-card {
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 1rem;
+        }
+        
+        .button-group {
+            grid-template-columns: 1fr;
+        }
+
+        .action-button {
+            width: 100%;
+            max-width: 400px;
+        }
+    }
+</style>
+
+<div class="container">
+    <h1 class="page-title"><i class="fas fa-chart-line"></i> Admin Dashboard</h1>
+
+    <!-- Stats Cards -->
+    <div class="stats-row">
+        <div class="stat-card primary">
+            <h5><i class="fas fa-user-graduate"></i> Total Students</h5>
+            <h2>{{ total }}</h2>
+        </div>
+        <div class="stat-card info">
+            <h5><i class="fas fa-chalkboard-teacher"></i> Total Teachers</h5>
+            <h2>{{ total_teachers }}</h2>
+        </div>
+        <div class="stat-card success">
+            <h5><i class="fas fa-check-circle"></i> Passed</h5>
+            <h2>{{ passed }}</h2>
+        </div>
+        <div class="stat-card danger">
+            <h5><i class="fas fa-times-circle"></i> Failed</h5>
+            <h2>{{ failed }}</h2>
+        </div>
+        <div class="stat-card warning">
+            <h5><i class="fas fa-clock"></i> Pending Requests</h5>
+            <h2><span id="pending-badge">{{ pending }}</span></h2>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="button-group">
+        <a href="/admin/pending" class="action-button btn-pending">
+            <i class="fas fa-clock"></i>
+            <span>Pending Requests</span>
+            <small style="opacity: 0.8;">{{ pending }} waiting</small>
+        </a>
+        <a href="/admin/students" class="action-button btn-view-students">
+            <i class="fas fa-user-graduate"></i>
+            <span>View All Students</span>
+            <small style="opacity: 0.8;">Manage student records</small>
+        </a>
+        <a href="/admin/teachers" class="action-button btn-view-teachers">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>View All Teachers</span>
+            <small style="opacity: 0.8;">Manage teacher profiles</small>
+        </a>
+        <a href="/admin/analytics" class="action-button btn-analytics">
+            <i class="fas fa-chart-bar"></i>
+            <span>Advanced Analytics</span>
+            <small style="opacity: 0.8;">Detailed insights & reports</small>
+        </a>
+        <a href="/admin/ip-tracking" class="action-button btn-ip-tracking">
+            <i class="fas fa-shield-alt"></i>
+            <span>IP Tracking & Security</span>
+            <small style="opacity: 0.8;">Monitor login activity</small>
+        </a>
+        <a href="/admin/notifications" class="action-button btn-notifications">
+            <i class="fas fa-bell"></i>
+            <span>Profile Changes</span>
+            <small style="opacity: 0.8;">Review user updates</small>
+        </a>
+    </div>
+
+    <!-- Real-time Notification -->
+    <div id="live-notification">
+        <div class="notification-alert">
+            <i class="fas fa-bell"></i>
+            <div>
+                <strong>New Request!</strong><br>
+                <span id="notif-msg"></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<!-- SocketIO Script -->
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script>
+    const socket = io();
+
+    socket.on('new_request', (data) => {
+        const badge = document.getElementById('pending-badge');
+        let current = parseInt(badge.innerText);
+        badge.innerText = current + 1;
+        
+        badge.style.animation = 'bounce 0.5s';
+        setTimeout(() => {
+            badge.style.animation = '';
+        }, 500);
+
+        document.getElementById('notif-msg').innerText = data.message;
+        const notification = document.getElementById('live-notification');
+        notification.style.display = 'block';
+        
+        setTimeout(() => {
+            notification.style.display = 'none';
+        }, 5000);
+    });
+</script>
+
+<style>
+    @keyframes bounce {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+</style>
+{% endblock %}

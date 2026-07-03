@@ -1,0 +1,499 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .ip-tracking-container {
+        max-width: 1400px;
+        margin: 2rem auto;
+        padding: 0 2rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        margin: 0;
+    }
+
+    .page-title i {
+        color: #7269E3;
+        margin-right: 0.5rem;
+    }
+
+    .header-buttons {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .btn-clear {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem 1.5rem;
+        background: #2d3250;
+        color: #b8bcc8;
+        text-decoration: none;
+        border-radius: 10px;
+        border: 1px solid #3d4463;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        font-size: 0.95rem;
+    }
+    .btn-back {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-back:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(124, 111, 214, 0.4);
+    }
+
+    .btn-clear {
+        background: #FF6B6B;
+        color: white;
+        border: 1px solid #FF4444;
+    }
+
+
+    .btn-clear:hover {
+        background: #FF4444;
+        transform: scale(1.05);
+    }
+
+    .stats-bar {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: #2d3250;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        border: 1px solid #3d4463;
+    }
+
+    .stat-card.suspicious {
+        border-left: 4px solid #FF6B6B;
+    }
+
+    .stat-card.normal {
+        border-left: 4px solid #7269E3;
+    }
+
+    .stat-card h5 {
+        color: #b8bcc8;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .stat-card h2 {
+        color: white;
+        font-size: 2.5rem;
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .section-title {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .section-title i {
+        color: #FF6B6B;
+    }
+
+    .section-title.recent i {
+        color: #7269E3;
+    }
+
+    .table-wrapper {
+        background: #2d3250;
+        border-radius: 20px;
+        padding: 0;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        overflow: hidden;
+        margin-bottom: 2rem;
+        border: 1px solid #3d4463;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+    }
+
+    .custom-table thead {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+    }
+
+    .custom-table thead th {
+        padding: 1.2rem 1rem;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: white;
+        border: none;
+        white-space: nowrap;
+    }
+
+    .custom-table tbody tr {
+        background: #2d3250;
+        border-bottom: 1px solid #3d4463;
+        transition: all 0.2s ease;
+    }
+
+    .custom-table tbody tr:hover {
+        background: #363b5e;
+    }
+
+    .custom-table tbody tr.suspicious {
+        background: rgba(255, 107, 107, 0.1);
+        border-left: 4px solid #FF6B6B;
+    }
+
+    .custom-table tbody td {
+        padding: 1rem;
+        color: #9ca3af;
+        font-size: 0.9rem;
+        border: none;
+    }
+
+    .custom-table tbody td:first-child {
+        color: white;
+        font-weight: 700;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 0.4rem 0.8rem;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .badge-danger {
+        background: rgba(255, 107, 107, 0.2);
+        color: #FFB4B4;
+        border: 1px solid #FF6B6B;
+    }
+
+    .badge-success {
+        background: rgba(152, 222, 163, 0.2);
+        color: #98DEA3;
+        border: 1px solid #98DEA3;
+    }
+
+    .badge-info {
+        background: rgba(23, 162, 184, 0.2);
+        color: #17A2B8;
+        border: 1px solid #17A2B8;
+    }
+
+    .ip-address {
+        font-family: 'Courier New', monospace;
+        background: #1a1d35;
+        padding: 0.3rem 0.6rem;
+        border-radius: 6px;
+        color: #7269E3;
+        font-weight: 600;
+    }
+
+    .device-info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #b8bcc8;
+    }
+
+    .device-info i {
+        color: #7269E3;
+    }
+
+    .alert-box {
+        background: rgba(255, 107, 107, 0.1);
+        border: 2px solid #FF6B6B;
+        border-radius: 12px;
+        padding: 1.2rem;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: #FFB4B4;
+    }
+
+    .alert-box i {
+        font-size: 2rem;
+        color: #FF6B6B;
+    }
+
+    .alert-box p {
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 3rem;
+        color: #b8bcc8;
+    }
+
+    .no-data i {
+        font-size: 3rem;
+        color: #98DEA3;
+        display: block;
+        margin-bottom: 1rem;
+    }
+
+    .no-data h4 {
+        color: white;
+        margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .header-buttons {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .btn-back, .btn-clear {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .stats-bar {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="ip-tracking-container">
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="fas fa-shield-alt"></i> IP Tracking & Security
+        </h1>
+        <div class="header-buttons">
+            <!-- ✅ NEW: Clear Sessions Button -->
+            <form method="POST" action="{{ url_for('admin_clear_sessions') }}" style="margin: 0;">
+                <button type="submit" class="btn-clear" 
+                        onclick="return confirm('⚠️ Clear all session history? This cannot be undone!')">
+                    <i class="fas fa-trash-alt"></i> Clear All Sessions
+                </button>
+            </form>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-card suspicious">
+            <h5><i class="fas fa-exclamation-triangle"></i> Suspicious Logins</h5>
+            <h2>{{ suspicious|length }}</h2>
+        </div>
+        <div class="stat-card normal">
+            <h5><i class="fas fa-shield-alt"></i> Total Sessions</h5>
+            <h2>{{ sessions|length }}</h2>
+        </div>
+        <div class="stat-card normal">
+            <h5><i class="fas fa-users"></i> Unique Users</h5>
+            <h2>{{ sessions|map(attribute='user_id')|unique|list|length }}</h2>
+        </div>
+    </div>
+
+    <!-- Suspicious Logins Section -->
+    {% if suspicious %}
+    <div class="alert-box">
+        <i class="fas fa-exclamation-circle"></i>
+        <p>
+            <strong>Security Alert!</strong> {{ suspicious|length }} suspicious login(s) detected. 
+            Review these sessions for potential unauthorized access.
+        </p>
+    </div>
+
+    <h2 class="section-title">
+        <i class="fas fa-exclamation-triangle"></i> Suspicious Login Sessions
+    </h2>
+
+    <div class="table-wrapper">
+        <div class="table-responsive">
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>IP Address</th>
+                        <th>Device</th>
+                        <th>Login Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for session in suspicious %}
+                    <tr class="suspicious">
+                        <td><strong>{{ session.user.username }}</strong></td>
+                        <td>
+                            <span class="badge badge-info">
+                                {{ session.user.role|title }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="ip-address">
+                                <i class="fas fa-map-marker-alt"></i> {{ session.ip_address }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="device-info">
+                                <i class="fas fa-laptop"></i>
+                                {{ session.device_info }}
+                            </div>
+                        </td>
+                        <td>{{ session.login_time.strftime('%B %d, %Y %I:%M %p') }}</td>
+                        <td>
+                            <span class="badge badge-danger">
+                                <i class="fas fa-exclamation-triangle"></i> Suspicious
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Recent Sessions Section -->
+    <h2 class="section-title recent">
+        <i class="fas fa-history"></i> Recent Login Sessions
+    </h2>
+
+    <div class="table-wrapper">
+        <div class="table-responsive">
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>IP Address</th>
+                        <th>Device</th>
+                        <th>Location</th>
+                        <th>Login Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if sessions %}
+                        {% for session in sessions %}
+                        <tr {% if session.is_suspicious %}class="suspicious"{% endif %}>
+                            <td><strong>{{ session.user.username }}</strong></td>
+                            <td>
+                                <span class="badge badge-info">
+                                    {{ session.user.role|title }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="ip-address">
+                                    <i class="fas fa-network-wired"></i> {{ session.ip_address }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="device-info">
+                                    <i class="fas fa-desktop"></i>
+                                    {{ session.device_info }}
+                                </div>
+                            </td>
+                            <td>
+                                {% if session.location %}
+                                    <i class="fas fa-map-marker-alt"></i> {{ session.location }}
+                                {% else %}
+                                    <span style="color: #9ca3af;">Unknown</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ session.login_time.strftime('%B %d, %Y %I:%M %p') }}</td>
+                            <td>
+                                {% if session.is_suspicious %}
+                                <span class="badge badge-danger">
+                                    <i class="fas fa-exclamation-triangle"></i> Suspicious
+                                </span>
+                                {% else %}
+                                <span class="badge badge-success">
+                                    <i class="fas fa-check"></i> Normal
+                                </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="7">
+                                <div class="no-data">
+                                    <i class="fas fa-check-circle"></i>
+                                    <h4>No Login Sessions</h4>
+                                    <p>No user login sessions have been recorded yet.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Info Box -->
+    {% if not suspicious %}
+    <div style="background: rgba(152, 222, 163, 0.1); border: 2px solid #98DEA3; border-radius: 12px; padding: 1.2rem; margin-top: 2rem; display: flex; align-items: center; gap: 1rem; color: #98DEA3;">
+        <i class="fas fa-check-circle" style="font-size: 2rem; color: #98DEA3;"></i>
+        <p style="margin: 0; line-height: 1.6;">
+            <strong>All Clear!</strong> No suspicious login activity detected. All sessions appear normal.
+        </p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

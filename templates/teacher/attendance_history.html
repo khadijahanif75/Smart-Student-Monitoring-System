@@ -1,0 +1,513 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .page-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .back-button {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .back-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(124, 111, 214, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .page-title i {
+        color: #8b5cf6;
+    }
+
+
+
+    /* Accordion Styling */
+    .accordion-container {
+        background: #1e293b;
+        border-radius: 20px;
+        padding: 0;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        overflow: hidden;
+        border: 1px solid #334155;
+    }
+
+    .accordion-header-main {
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid #334155;
+        background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+    }
+
+    .accordion-header-main h4 {
+        color: white;
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .accordion-item {
+        border-bottom: 1px solid #334155;
+    }
+
+    .accordion-item:last-child {
+        border-bottom: none;
+    }
+
+    .accordion-button-custom {
+        width: 100%;
+        background: #1e293b;
+        border: none;
+        padding: 1.5rem 2rem;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .accordion-button-custom:hover {
+        background: #334155;
+    }
+
+    .accordion-button-custom.active {
+        background: rgba(139, 92, 246, 0.1);
+        border-left: 4px solid #8b5cf6;
+    }
+
+    .accordion-button-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .accordion-button-left i {
+        color: #8b5cf6;
+        font-size: 1.2rem;
+    }
+
+    .accordion-button-right {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .student-count-badge {
+        background: #8b5cf6;
+        color: white;
+        padding: 0.4rem 0.9rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .accordion-icon {
+        color: #8b5cf6;
+        transition: transform 0.3s ease;
+        font-size: 1.2rem;
+    }
+
+    .accordion-icon.rotated {
+        transform: rotate(180deg);
+    }
+
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background: #0f172a;
+    }
+
+    .accordion-content.open {
+        max-height: 2000px;
+    }
+
+    .accordion-body {
+        padding: 2rem;
+    }
+
+    /* Table Styling */
+    .table-responsive {
+        overflow-x: auto;
+        border-radius: 10px;
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1.5rem;
+    }
+
+    .custom-table thead {
+        background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+    }
+
+    .custom-table thead th {
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: white;
+        border: none;
+        white-space: nowrap;
+    }
+
+    .custom-table tbody tr {
+        background: #1e293b;
+        border-bottom: 1px solid #334155;
+        transition: all 0.2s ease;
+    }
+
+    .custom-table tbody tr:hover {
+        background: #334155;
+    }
+
+    .custom-table tbody td {
+        padding: 1rem;
+        color: #94a3b8;
+        font-size: 0.9rem;
+        border: none;
+    }
+
+    .custom-table tbody td:first-child {
+        color: white;
+        font-weight: 600;
+    }
+
+    /* Status Badges */
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .status-badge.present {
+        background: #10b981;
+        color: white;
+    }
+
+    .status-badge.absent {
+        background: #ef4444;
+        color: white;
+    }
+
+    .status-badge.late {
+        background: #f59e0b;
+        color: white;
+    }
+
+    /* Summary Section */
+    .summary-section {
+        background: #1e293b;
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin-top: 1.5rem;
+        border: 1px solid #334155;
+    }
+
+    .summary-title {
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .summary-title i {
+        color: #8b5cf6;
+    }
+
+    .summary-stats {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .summary-stat {
+        flex: 1;
+        min-width: 150px;
+        background: #0f172a;
+        padding: 1rem;
+        border-radius: 10px;
+        text-align: center;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    .summary-stat:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .summary-stat.present-stat {
+        border-color: #10b981;
+    }
+
+    .summary-stat.absent-stat {
+        border-color: #ef4444;
+    }
+
+    .summary-stat.late-stat {
+        border-color: #f59e0b;
+    }
+
+    .summary-stat-label {
+        color: #94a3b8;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .summary-stat-value {
+        color: white;
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #94a3b8;
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        color: #8b5cf6;
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .empty-state h3 {
+        color: white;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+        color: #94a3b8;
+        font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+        }
+
+        .accordion-button-custom {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .accordion-button-right {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .summary-stats {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="page-container">
+    <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <h1 class="page-title">
+            <i class="fas fa-calendar-check"></i> Attendance History
+        </h1>
+        <a href="{{ url_for('teacher_course_detail', course_id=course.id) }}" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to Course
+        </a>
+    </div>
+
+    <div class="accordion-container">
+        <div class="accordion-header-main">
+            <h4><i class="fas fa-list"></i> Attendance Records by Date</h4>
+        </div>
+
+        {% if attendance_by_date %}
+            {% for date, records in attendance_by_date.items() %}
+            <div class="accordion-item">
+                <button class="accordion-button-custom {% if loop.index == 1 %}active{% endif %}" 
+                        onclick="toggleAccordion(this)">
+                    <div class="accordion-button-left">
+                        <i class="fas fa-calendar-day"></i>
+                        <span>{{ date }}</span>
+                    </div>
+                    <div class="accordion-button-right">
+                        <span class="student-count-badge">
+                            <i class="fas fa-users"></i> {{ records|length }} students
+                        </span>
+                        <i class="fas fa-chevron-down accordion-icon {% if loop.index == 1 %}rotated{% endif %}"></i>
+                    </div>
+                </button>
+                
+                <div class="accordion-content {% if loop.index == 1 %}open{% endif %}">
+                    <div class="accordion-body">
+                        <div class="table-responsive">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th><i class="fas fa-hashtag"></i> #</th>
+                                        <th><i class="fas fa-id-card"></i> Student ID</th>
+                                        <th><i class="fas fa-envelope"></i> Email</th>
+                                        <th><i class="fas fa-check-circle"></i> Status</th>
+                                        <th><i class="fas fa-clock"></i> Marked At</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for record in records %}
+                                    <tr>
+                                        <td>{{ loop.index }}</td>
+                                        <td><strong>{{ record.student.student_id }}</strong></td>
+                                        <td>{{ record.student.email }}</td>
+                                        <td>
+                                            {% if record.status == 'present' %}
+                                                <span class="status-badge present">
+                                                    <i class="fas fa-check-circle"></i> Present
+                                                </span>
+                                            {% elif record.status == 'absent' %}
+                                                <span class="status-badge absent">
+                                                    <i class="fas fa-times-circle"></i> Absent
+                                                </span>
+                                            {% elif record.status == 'late' %}
+                                                <span class="status-badge late">
+                                                    <i class="fas fa-clock"></i> Late
+                                                </span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ record.marked_at.strftime('%I:%M %p') }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="summary-section">
+                            <div class="summary-title">
+                                <i class="fas fa-chart-pie"></i> Summary for {{ date }}
+                            </div>
+                            <div class="summary-stats">
+                                <div class="summary-stat present-stat">
+                                    <div class="summary-stat-label">
+                                        <i class="fas fa-check-circle"></i> Present
+                                    </div>
+                                    <div class="summary-stat-value" style="color: #10b981;">
+                                        {{ records|selectattr('status', 'equalto', 'present')|list|length }}
+                                    </div>
+                                </div>
+                                <div class="summary-stat absent-stat">
+                                    <div class="summary-stat-label">
+                                        <i class="fas fa-times-circle"></i> Absent
+                                    </div>
+                                    <div class="summary-stat-value" style="color: #ef4444;">
+                                        {{ records|selectattr('status', 'equalto', 'absent')|list|length }}
+                                    </div>
+                                </div>
+                                <div class="summary-stat late-stat">
+                                    <div class="summary-stat-label">
+                                        <i class="fas fa-clock"></i> Late
+                                    </div>
+                                    <div class="summary-stat-value" style="color: #f59e0b;">
+                                        {{ records|selectattr('status', 'equalto', 'late')|list|length }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>No Attendance Records Yet!</h3>
+                <p>Start marking attendance from the course detail page.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function toggleAccordion(button) {
+        const content = button.nextElementSibling;
+        const icon = button.querySelector('.accordion-icon');
+        const isOpen = content.classList.contains('open');
+        
+        // Close all accordions
+        document.querySelectorAll('.accordion-content').forEach(c => {
+            c.classList.remove('open');
+        });
+        document.querySelectorAll('.accordion-button-custom').forEach(b => {
+            b.classList.remove('active');
+        });
+        document.querySelectorAll('.accordion-icon').forEach(i => {
+            i.classList.remove('rotated');
+        });
+        
+        // Toggle current accordion
+        if (!isOpen) {
+            content.classList.add('open');
+            button.classList.add('active');
+            icon.classList.add('rotated');
+        }
+    }
+</script>
+
+{% endblock %}

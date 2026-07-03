@@ -1,0 +1,568 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .page-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #3d4463;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .btn-back {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-back:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+
+    .assignment-card {
+        background: linear-gradient(135deg, #2d3250, #363b5e);
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 1.5rem;
+        border: 2px solid #3d4463;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .assignment-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .assignment-card:hover {
+        border-color: #667eea;
+        transform: translateX(8px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .assignment-card h4 {
+        color: white;
+        font-size: 1.5rem;
+        margin-bottom: 1.2rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+    }
+
+    .assignment-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .detail-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #9ca3af;
+        font-size: 0.95rem;
+    }
+
+    .detail-item strong {
+        color: #b8bcc8;
+    }
+
+    .detail-item i {
+        color: #667eea;
+    }
+
+    .description-box {
+        background: rgba(26, 29, 53, 0.5);
+        padding: 1rem;
+        border-radius: 10px;
+        margin: 1rem 0;
+        border-left: 3px solid #667eea;
+    }
+
+    .description-box p {
+        color: #b8bcc8;
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* Teacher File Section */
+    .teacher-file-section {
+        background: rgba(102, 126, 234, 0.1);
+        border: 2px solid #667eea;
+        border-radius: 10px;
+        padding: 1.2rem;
+        margin: 1.2rem 0;
+    }
+
+    .teacher-file-section h5 {
+        color: white;
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .teacher-file-actions {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-view-teacher {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 0.7rem 1.3rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-view-teacher:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+
+    .btn-download-teacher {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 0.7rem 1.3rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-download-teacher:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        color: white;
+    }
+
+    /* Status Badges */
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1.2rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-top: 1rem;
+    }
+
+    .badge-success {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+    }
+
+    .badge-danger {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: white;
+    }
+
+    .badge-expired {
+        background: linear-gradient(135deg, #6b7280, #4b5563);
+        color: white;
+    }
+
+    .badge-graded {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+    }
+
+    /* Grade Display */
+    .grade-display {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 10px;
+        padding: 1.2rem;
+        margin-top: 1rem;
+        text-align: center;
+    }
+
+    .grade-display h6 {
+        color: white;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .grade-value {
+        color: white;
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    .feedback-box {
+        background: rgba(26, 29, 53, 0.7);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-top: 0.8rem;
+        border-left: 3px solid #667eea;
+    }
+
+    .feedback-box p {
+        color: #b8bcc8;
+        margin: 0;
+        font-size: 0.95rem;
+        font-style: italic;
+    }
+
+    /* Expired Assignment Notice */
+    .expired-notice {
+        background: rgba(107, 114, 128, 0.15);
+        border: 2px solid rgba(107, 114, 128, 0.4);
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-top: 1.5rem;
+        text-align: center;
+    }
+
+    .expired-notice i {
+        font-size: 3rem;
+        color: #9ca3af;
+        display: block;
+        margin-bottom: 1rem;
+    }
+
+    .expired-notice h5 {
+        color: white;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .expired-notice p {
+        color: #9ca3af;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Submission Form */
+    .submission-section {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 2px solid #3d4463;
+    }
+
+    .file-input-wrapper {
+        position: relative;
+        margin-top: 1rem;
+    }
+
+    .file-input-wrapper input[type="file"] {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+    }
+
+    .file-input-label {
+        display: block;
+        padding: 1rem;
+        background: #1a1d35;
+        border: 2px dashed #3d4463;
+        border-radius: 10px;
+        color: #9ca3af;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .file-input-label:hover {
+        border-color: #667eea;
+        background: #272C39;
+        color: white;
+    }
+
+    .file-input-label.has-file {
+        border-color: #10b981;
+        border-style: solid;
+        background: rgba(16, 185, 129, 0.1);
+        color: white;
+    }
+
+    .btn-upload {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .btn-upload:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-upload:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #9ca3af;
+    }
+
+    .no-data i {
+        font-size: 4rem;
+        color: #667eea;
+        display: block;
+        margin-bottom: 1rem;
+        opacity: 0.6;
+    }
+
+    .no-data p {
+        font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .assignment-details {
+            grid-template-columns: 1fr;
+        }
+
+        .teacher-file-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="page-container">
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="fas fa-tasks"></i>
+            My Assignments
+        </h1>
+        <a href="{{ url_for('student_dashboard') }}" class="btn-back">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% if assignments %}
+        {% for assignment in assignments %}
+        {% set is_expired = pk_now > assignment.due_date %}
+        
+        <div class="assignment-card">
+            <h4>
+                <i class="fas fa-book"></i>
+                {{ assignment.title }}
+            </h4>
+
+            <div class="assignment-details">
+                <div class="detail-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <strong>Course:</strong> {{ assignment.course.course_code }} - {{ assignment.course.course_name }}
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <strong>Due:</strong> {{ assignment.pk_due_date.strftime('%d %b %Y, %I:%M %p') if assignment.pk_due_date else assignment.due_date.strftime('%d %b %Y, %I:%M %p') }}
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-star"></i>
+                    <strong>Max Marks:</strong> {{ assignment.max_marks }}
+                </div>
+            </div>
+
+            <div class="description-box">
+                <p><i class="fas fa-info-circle"></i> <strong>Description:</strong> {{ assignment.description }}</p>
+            </div>
+
+            <!-- Teacher's Assignment File -->
+            {% if assignment.file_path %}
+            <div class="teacher-file-section">
+                <h5>
+                    <i class="fas fa-file-pdf"></i>
+                    Assignment Material from Teacher
+                </h5>
+                <div class="teacher-file-actions">
+                    <a href="/{{ assignment.file_path }}" 
+                       class="btn-download-teacher"
+                       download>
+                        <i class="fas fa-download"></i> Download File
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+            
+            {% set submission = assignment.submissions|selectattr('student_id', 'equalto', current_user.student_profile.id)|first %}
+            
+            {% if submission %}
+                <!-- Submitted Status -->
+                <span class="badge badge-success">
+                    <i class="fas fa-check-circle"></i> Submitted on {{ (submission.submitted_at + (None, None, None).__class__.__bases__[0].__subclasses__()[104].__init__.__globals__['__builtins__']['__import__']('datetime').timedelta(hours=5)).strftime('%d %b %Y, %I:%M %p') if submission.submitted_at else 'N/A' }}
+                </span>
+
+                <!-- Grade Display -->
+                {% if submission.marks_obtained %}
+                    <div class="grade-display">
+                        <h6><i class="fas fa-trophy"></i> Your Grade</h6>
+                        <div class="grade-value">
+                            {{ submission.marks_obtained }} / {{ assignment.max_marks }}
+                        </div>
+                    </div>
+
+                    {% if submission.feedback %}
+                    <div class="feedback-box">
+                        <p><strong><i class="fas fa-comment"></i> Teacher's Feedback:</strong></p>
+                        <p>{{ submission.feedback }}</p>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <span class="badge badge-graded">
+                        <i class="fas fa-clock"></i> Waiting for Teacher's Review
+                    </span>
+                {% endif %}
+
+            {% else %}
+                <!-- Not Submitted -->
+                {% if is_expired %}
+                    <!-- Assignment Expired -->
+                    <span class="badge badge-expired">
+                        <i class="fas fa-ban"></i> Expired
+                    </span>
+                    
+                    <div class="expired-notice">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h5>Submission Deadline Passed</h5>
+                        <p>This assignment can no longer be submitted after the due date.</p>
+                    </div>
+                {% else %}
+                    <!-- Can Still Submit -->
+                    <span class="badge badge-danger">
+                        <i class="fas fa-exclamation-circle"></i> Not Submitted Yet
+                    </span>
+
+                    <div class="submission-section">
+                        <form method="POST" 
+                              action="{{ url_for('student_submit_assignment', assignment_id=assignment.id) }}" 
+                              enctype="multipart/form-data"
+                              id="form_{{ assignment.id }}">
+                            <div class="file-input-wrapper">
+                                <input type="file" 
+                                       name="submission_file" 
+                                       id="file_{{ assignment.id }}" 
+                                       accept=".pdf,.doc,.docx,.zip" 
+                                       required>
+                                <label for="file_{{ assignment.id }}" 
+                                       class="file-input-label"
+                                       id="label_{{ assignment.id }}">
+                                    <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                                    <br>
+                                    <strong>Click to Choose File</strong>
+                                    <br>
+                                    <small>Accepted: PDF, DOC, DOCX, ZIP (Max 16MB)</small>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn-upload" id="btn_{{ assignment.id }}" disabled>
+                                <i class="fas fa-paper-plane"></i> Submit Assignment
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-data">
+            <i class="fas fa-tasks"></i>
+            <p>No assignments available at the moment</p>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+    // File input handling
+    document.querySelectorAll('input[type="file"]').forEach(input => {
+        input.addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name;
+            const assignmentId = e.target.id.replace('file_', '');
+            const label = document.getElementById(`label_${assignmentId}`);
+            const button = document.getElementById(`btn_${assignmentId}`);
+            
+            if (fileName) {
+                label.classList.add('has-file');
+                label.innerHTML = `
+                    <i class="fas fa-file-check" style="font-size: 2rem; margin-bottom: 0.5rem; color: #10b981;"></i>
+                    <br>
+                    <strong style="color: #10b981;">File Selected:</strong>
+                    <br>
+                    <span style="color: white;">${fileName}</span>
+                `;
+                button.disabled = false;
+            }
+        });
+    });
+</script>
+
+{% endblock %}

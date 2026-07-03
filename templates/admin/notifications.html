@@ -1,0 +1,408 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .notifications-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 2rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        margin: 0;
+    }
+
+    .page-title i {
+        color: #7269E3;
+        margin-right: 0.5rem;
+    }
+
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem 1.5rem;
+        background: #2d3250;
+        color: #b8bcc8;
+        text-decoration: none;
+        border-radius: 10px;
+        border: 1px solid #3d4463;
+        transition: all 0.3s ease;
+    }
+
+    .btn-back:hover {
+        color: white;
+        background: #363b5e;
+        transform: translateX(-5px);
+    }
+
+    .stats-bar {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: #2d3250;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        border: 1px solid #3d4463;
+        border-left: 4px solid #7269E3;
+    }
+
+    .stat-card h5 {
+        color: #b8bcc8;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .stat-card h2 {
+        color: white;
+        font-size: 2.5rem;
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .notification-card {
+        background: #2d3250;
+        border-radius: 15px;
+        padding: 1.8rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        border: 1px solid #3d4463;
+        border-left: 4px solid #7269E3;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .notification-card.unread {
+        border-left-color: #FF6B6B;
+        background: #323653;
+    }
+
+    .notification-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .notification-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .notification-user {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .user-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #7269E3, #9b8ce8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    .user-info h4 {
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 0.2rem 0;
+    }
+
+    .user-info p {
+        color: #b8bcc8;
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    .notification-badge {
+        padding: 0.4rem 0.9rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .badge-new {
+        background: rgba(255, 107, 107, 0.2);
+        color: #FFB4B4;
+        border: 1px solid #FF6B6B;
+    }
+
+    .badge-reviewed {
+        background: rgba(152, 222, 163, 0.2);
+        color: #98DEA3;
+        border: 1px solid #98DEA3;
+    }
+
+    .change-details {
+        background: #1a1d35;
+        border-radius: 10px;
+        padding: 1.2rem;
+        margin: 1rem 0;
+    }
+
+    .change-row {
+        display: grid;
+        grid-template-columns: 150px 1fr 1fr;
+        gap: 1rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid #3d4463;
+    }
+
+    .change-row:last-child {
+        border-bottom: none;
+    }
+
+    .change-label {
+        color: #b8bcc8;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .change-label i {
+        color: #7269E3;
+        width: 20px;
+    }
+
+    .change-value {
+        color: white;
+        font-weight: 600;
+        padding: 0.4rem 0.8rem;
+        background: rgba(114, 105, 227, 0.15);
+        border-radius: 6px;
+    }
+
+    .change-old {
+        text-decoration: line-through;
+        opacity: 0.6;
+    }
+
+    .change-new {
+        background: rgba(152, 222, 163, 0.2);
+        border: 1px solid rgba(152, 222, 163, 0.3);
+    }
+
+    .notification-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid #3d4463;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .notification-date {
+        color: #9ca3af;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .notification-date i {
+        color: #7269E3;
+    }
+
+    .btn-mark-read {
+        padding: 0.6rem 1.2rem;
+        background: linear-gradient(135deg, #7269E3, #8379e8);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-mark-read:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(114, 105, 227, 0.4);
+    }
+
+    .no-notifications {
+        text-align: center;
+        padding: 5rem 2rem;
+        color: #b8bcc8;
+    }
+
+    .no-notifications i {
+        font-size: 5rem;
+        color: #7269E3;
+        margin-bottom: 1.5rem;
+        opacity: 0.3;
+    }
+
+    .no-notifications h3 {
+        color: white;
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .no-notifications p {
+        font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+        .change-row {
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+        }
+
+        .notification-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
+
+<div class="notifications-container">
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="fas fa-bell"></i> Profile Change Notifications
+        </h1>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-card">
+            <h5><i class="fas fa-bell"></i> Unread Changes</h5>
+            <h2>{{ changes|selectattr('is_notified', 'equalto', False)|list|length }}</h2>
+        </div>
+        <div class="stat-card">
+            <h5><i class="fas fa-history"></i> Total Changes</h5>
+            <h2>{{ changes|length }}</h2>
+        </div>
+    </div>
+
+    <!-- Notifications List -->
+    {% if changes %}
+        {% for change in changes %}
+        <div class="notification-card {% if not change.is_notified %}unread{% endif %}">
+            <div class="notification-header">
+                <div class="notification-user">
+                    <div class="user-avatar">
+                        {{ change.user.username[0]|upper }}
+                    </div>
+                    <div class="user-info">
+                        <h4>{{ change.user.username }}</h4>
+                        <p>
+                            <i class="fas fa-user-tag"></i> 
+                            {{ change.user.role|title }}
+                        </p>
+                    </div>
+                </div>
+                <span class="notification-badge {% if not change.is_notified %}badge-new{% else %}badge-reviewed{% endif %}">
+                    {% if not change.is_notified %}
+                        <i class="fas fa-circle"></i> New
+                    {% else %}
+                        <i class="fas fa-check"></i> Reviewed
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="change-details">
+                <div class="change-row">
+                    <span class="change-label">
+                        <i class="fas fa-edit"></i> Field Changed
+                    </span>
+                    <span class="change-value">
+                        {{ change.changed_field|replace('_', ' ')|title }}
+                    </span>
+                    <span></span>
+                </div>
+                <div class="change-row">
+                    <span class="change-label">
+                        <i class="fas fa-arrow-left"></i> Old Value
+                    </span>
+                    <span class="change-value change-old">
+                        {{ change.old_value or 'Not Set' }}
+                    </span>
+                    <span></span>
+                </div>
+                <div class="change-row">
+                    <span class="change-label">
+                        <i class="fas fa-arrow-right"></i> New Value
+                    </span>
+                    <span class="change-value change-new">
+                        {{ change.new_value }}
+                    </span>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="notification-footer">
+                <span class="notification-date">
+                    <i class="fas fa-clock"></i>
+                    {{ change.changed_at.strftime('%B %d, %Y at %I:%M %p') }}
+                </span>
+                
+                {% if not change.is_notified %}
+                <a href="{{ url_for('admin_mark_notified', change_id=change.id) }}" 
+                   class="btn-mark-read">
+                    <i class="fas fa-check"></i> Mark as Reviewed
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-notifications">
+            <i class="fas fa-bell-slash"></i>
+            <h3>No Profile Changes</h3>
+            <p>All users' profiles are up to date. No changes to review.</p>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .page-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #3d4463;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .btn-back {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-back:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(124, 111, 214, 0.4);
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .stat-card {
+        background: linear-gradient(135deg, #2d3250, #363b5e);
+        padding: 2rem;
+        border-radius: 15px;
+        text-align: center;
+        border: 2px solid #3d4463;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(124, 111, 214, 0.3);
+    }
+
+    .stat-card h5 {
+        color: #9ca3af;
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .stat-card h3 {
+        color: white;
+        font-size: 2.5rem;
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .stat-card.present h3 { color: #667eea; }
+    .stat-card.absent h3 { color: #9b8ce8; }
+    .stat-card.percentage h3 { color: #7c6fd6; }
+
+    .attendance-card {
+        background: linear-gradient(135deg, #2d3250, #363b5e);
+        padding: 1.8rem;
+        border-radius: 15px;
+        margin-bottom: 1.5rem;
+        border: 2px solid #3d4463;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .attendance-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+    }
+
+    .attendance-card:hover {
+        border-color: #7c6fd6;
+        transform: translateX(8px);
+        box-shadow: 0 10px 30px rgba(124, 111, 214, 0.3);
+    }
+
+    .attendance-card p {
+        color: #9ca3af;
+        margin: 0.6rem 0;
+        font-size: 0.95rem;
+    }
+
+    .attendance-card p strong {
+        color: #b8bcc8;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-top: 1rem;
+    }
+
+    .badge-success {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+    }
+
+    .badge-danger {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+        color: white;
+    }
+
+    .section-title {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1.5rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #9ca3af;
+    }
+
+    .no-data i {
+        font-size: 4rem;
+        color: #7c6fd6;
+        display: block;
+        margin-bottom: 1rem;
+        opacity: 0.6;
+    }
+
+    .no-data p {
+        font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .page-header {
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="page-container">
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="fas fa-calendar-check"></i>
+            My Attendance
+        </h1>
+        <a href="{{ url_for('student_dashboard') }}" class="btn-back">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% if attendance_summary %}
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card present">
+                <h5>Present Days</h5>
+                <h3>{{ attendance_summary.present }}</h3>
+            </div>
+            <div class="stat-card absent">
+                <h5>Absent Days</h5>
+                <h3>{{ attendance_summary.absent }}</h3>
+            </div>
+            <div class="stat-card percentage">
+                <h5>Attendance %</h5>
+                <h3>{{ "%.1f"|format(attendance_summary.percentage) }}%</h3>
+            </div>
+        </div>
+
+        <!-- Recent Attendance Records -->
+        <h3 class="section-title">
+            <i class="fas fa-history"></i>
+            Recent Attendance Records
+        </h3>
+
+        {% if recent_attendance %}
+            {% for record in recent_attendance %}
+            <div class="attendance-card">
+                <p><strong>Course:</strong> {{ record.course.course_name }} ({{ record.course.course_code }})</p>
+                <p><strong>Date:</strong> {{ record.date.strftime('%d %b %Y') }}</p>
+                <span class="badge {% if record.status == 'present' %}badge-success{% else %}badge-danger{% endif %}">
+                    {% if record.status == 'present' %}
+                        <i class="fas fa-check"></i> Present
+                    {% else %}
+                        <i class="fas fa-times"></i> Absent
+                    {% endif %}
+                </span>
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% else %}
+        <div class="no-data">
+            <i class="fas fa-calendar-check"></i>
+            <p>No attendance records available yet</p>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

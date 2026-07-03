@@ -1,0 +1,329 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 2rem 0 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 0 2rem;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        margin: 0;
+    }
+
+    .back-button {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .back-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(124, 111, 214, 0.4);
+    }
+    
+    .form-container {
+        background: #272C39;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        max-width: 900px;
+        margin: 0 auto 3rem;
+        border: 1px solid #3d4463;
+    }
+
+    .form-header {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+        padding: 1.5rem 2rem;
+        text-align: center;
+    }
+
+    .form-header h2 {
+        color: white;
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .form-body {
+        padding: 2.5rem;
+    }
+
+    .form-label {
+        color: #b8bcc8 !important;
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-control,
+    .form-select {
+        background: #3d4463 !important;
+        border: 1px solid #4a5174 !important;
+        border-radius: 10px !important;
+        color: #b8bcc8 !important;
+        padding: 0.85rem 1rem !important;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        background: #424866 !important;
+        border-color: #7269E3 !important;
+        box-shadow: 0 0 0 3px rgba(114, 105, 227, 0.2) !important;
+    }
+
+    .form-control::placeholder {
+        color: #6b7299;
+    }
+
+    /* File input styling */
+    .form-control[type="file"]::file-selector-button {
+        background: #7269E3;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 0.6rem 1.2rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-right: 1rem;
+    }
+
+    .form-control[type="file"]::file-selector-button:hover {
+        background: #9b8ce8;
+        transform: translateY(-1px);
+    }
+
+    textarea.form-control {
+        min-height: 120px;
+    }
+
+    .text-muted {
+        color: #7b8199 !important;
+        font-size: 0.85rem;
+        display: block;
+        margin-top: 0.25rem;
+    }
+
+    .text-danger {
+        color: #ff6b6b !important;
+        display: block;
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+    }
+
+    .btn-success {
+        background: #98DEA3 !important;
+        color: #1a1d35 !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 1rem !important;
+        font-weight: 600 !important;
+        font-size: 1.1rem !important;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(152, 222, 163, 0.4);
+        background: #a8e8b3 !important;
+    }
+
+    .btn-secondary {
+        background: #4a5174 !important;
+        color: #b8bcc8 !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 1rem !important;
+        font-weight: 600 !important;
+        font-size: 1rem !important;
+        transition: all 0.3s ease;
+        width: 100%;
+        text-decoration: none !important;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .btn-secondary:hover {
+        background: #555c82 !important;
+        color: white !important;
+        transform: translateY(-2px);
+    }
+
+    .info-box {
+        background: #2d3250;
+        border-left: 4px solid #7269E3;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .info-box p {
+        color: #b8bcc8;
+        margin: 0.5rem 0;
+        font-size: 0.9rem;
+    }
+
+    .info-box i {
+        color: #7269E3;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <h1 class="page-title">
+        <i class="fas fa-upload"></i> Upload Assignment
+    </h1>
+    <a href="{{ url_for('teacher_course_detail', course_id=course.id) }}" class="back-button">
+        <i class="fas fa-arrow-left"></i> Back to Course
+    </a>
+</div>
+
+<div class="form-container">
+    <div class="form-header">
+        <h2>
+            <i class="fas fa-file-upload"></i>
+            Upload Assignment for {{ course.course_code }}
+        </h2>
+    </div>
+
+    <div class="form-body">
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="fas fa-heading"></i> {{ form.title.label.text }}
+                </label>
+                {{ form.title(class="form-control", placeholder="e.g., Assignment 1 - Variables and Data Types") }}
+                {% if form.title.errors %}
+                    <div class="text-danger">
+                        {% for error in form.title.errors %}
+                            <small><i class="fas fa-exclamation-circle"></i> {{ error }}</small>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="fas fa-align-left"></i> {{ form.description.label.text }}
+                </label>
+                {{ form.description(class="form-control", rows="4", placeholder="Provide instructions and details for the assignment...") }}
+                {% if form.description.errors %}
+                    <div class="text-danger">
+                        {% for error in form.description.errors %}
+                            <small><i class="fas fa-exclamation-circle"></i> {{ error }}</small>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="fas fa-paperclip"></i> {{ form.file.label.text }}
+                </label>
+                {{ form.file(class="form-control") }}
+                {% if form.file.errors %}
+                    <div class="text-danger">
+                        {% for error in form.file.errors %}
+                            <small><i class="fas fa-exclamation-circle"></i> {{ error }}</small>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <small class="text-muted">
+                    <i class="fas fa-info-circle"></i> Accepted formats: PDF, DOCX, ZIP (Max 16MB)
+                </small>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="fas fa-calendar-alt"></i> {{ form.due_date.label.text }}
+                </label>
+                {{ form.due_date(class="form-control", placeholder="YYYY-MM-DD HH:MM") }}
+                {% if form.due_date.errors %}
+                    <div class="text-danger">
+                        {% for error in form.due_date.errors %}
+                            <small><i class="fas fa-exclamation-circle"></i> {{ error }}</small>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <small class="text-muted">
+                    <i class="fas fa-clock"></i> Format: YYYY-MM-DD HH:MM (e.g., 2025-12-31 23:59)
+                </small>
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-star"></i> {{ form.max_marks.label.text }}
+                </label>
+                {{ form.max_marks(class="form-control", placeholder="100") }}
+                {% if form.max_marks.errors %}
+                    <div class="text-danger">
+                        {% for error in form.max_marks.errors %}
+                            <small><i class="fas fa-exclamation-circle"></i> {{ error }}</small>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="d-grid gap-2">
+                {{ form.submit(class="btn btn-success btn-lg") }}
+                <a href="{{ url_for('teacher_course_detail', course_id=course.id) }}" 
+                   class="btn btn-secondary">
+                   <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+
+        <div class="info-box">
+            <p>
+                <i class="fas fa-lightbulb"></i>
+                <strong>Tips:</strong>
+            </p>
+            <p>• Make sure to provide clear instructions in the description</p>
+            <p>• Set a reasonable deadline for students to complete the assignment</p>
+            <p>• Upload any reference materials or question papers as attachments</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

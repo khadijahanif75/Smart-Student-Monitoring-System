@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 1rem;
+    }
+    
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-align: center;
+        margin: 3rem 0 2rem;
+    }
+    
+    .register-container {
+        background: #272C39;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        max-width: 500px;
+        margin: 0 auto 3rem;
+    }
+    
+    .register-header {
+        background: #7269E3;
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .register-header h2 {
+        color: white;
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin: 0;
+    }
+    
+    .register-body {
+        padding: 2.5rem;
+    }
+    
+    .form-label {
+        color: #b8bcc8 !important;
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+    
+    .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    
+    .input-icon {
+        position: absolute;
+        left: 1rem;
+        color: #7269E3;
+        font-size: 1.1rem;
+        z-index: 10;
+    }
+    
+    .form-control {
+        background: #3d4463 !important;
+        border: 1px solid #4a5174 !important;
+        border-radius: 10px !important;
+        color: #b8bcc8 !important;
+        padding: 0.9rem 1rem 0.9rem 2.8rem !important;
+    }
+    
+    .form-control:focus {
+        background: #424866 !important;
+        border-color: #7269E3 !important;
+        box-shadow: none !important;
+    }
+    
+    .form-control::placeholder {
+        color: #6b7299;
+    }
+    
+    .toggle-password {
+        position: absolute;
+        right: 1rem;
+        color: #7269E3;
+        cursor: pointer;
+        font-size: 1.1rem;
+        z-index: 10;
+        transition: color 0.3s ease;
+    }
+    
+    .toggle-password:hover {
+        color: #8379e8;
+    }
+    
+    .btn-info {
+        background: #A783A6 !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 1rem !important;
+        font-weight: 600 !important;
+        font-size: 1.1rem !important;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-info:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(167, 131, 166, 0.4);
+        background: #b793b6 !important;
+    }
+    
+    .login-link {
+        text-align: center;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #3d4463;
+    }
+    
+    .login-link a {
+        color: #7269E3 !important;
+        text-decoration: none !important;
+        font-weight: 500;
+    }
+    
+    .login-link a:hover {
+        color: #8379e8 !important;
+        text-decoration: underline !important;
+    }
+    
+    .text-danger {
+        color: #ff6b6b !important;
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+    }
+    
+    .text-muted {
+        color: #7b8199 !important;
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+    }
+</style>
+
+<h1 class="page-title">Teacher Registration</h1>
+
+<div class="register-container">
+    <div class="register-header">
+        <h2>Register as Teacher</h2>
+    </div>
+    <div class="register-body">
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            
+            <!-- Username Field -->
+            <div class="mb-3">
+                {{ form.username.label(class="form-label") }}
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""), placeholder="Enter username") }}
+                </div>
+                {% if form.username.errors %}
+                    <small class="text-danger">{{ form.username.errors[0] }}</small>
+                {% else %}
+                    <small class="text-muted">This will be your login username</small>
+                {% endif %}
+            </div>
+            
+            <!-- ✨ NEW: Email Field -->
+            <div class="mb-3">
+                {{ form.email.label(class="form-label") }}
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope input-icon"></i>
+                    {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), type="email", placeholder="your.email@example.com") }}
+                </div>
+                {% if form.email.errors %}
+                    <small class="text-danger">{{ form.email.errors[0] }}</small>
+                {% else %}
+                    <small class="text-muted">
+                        <i class="fas fa-lock"></i> Required for password reset & notifications
+                    </small>
+                {% endif %}
+            </div>
+            
+            <!-- Password Field -->
+            <div class="mb-3">
+                {{ form.password.label(class="form-label") }}
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="Min 6 characters", id="password") }}
+                    <i class="fas fa-eye toggle-password" id="togglePassword1"></i>
+                </div>
+                {% if form.password.errors %}
+                    <small class="text-danger">{{ form.password.errors[0] }}</small>
+                {% endif %}
+            </div>
+            
+            <!-- Confirm Password Field -->
+            <div class="mb-3">
+                {{ form.confirm_password.label(class="form-label") }}
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""), placeholder="Re-enter password", id="confirm_password") }}
+                    <i class="fas fa-eye toggle-password" id="togglePassword2"></i>
+                </div>
+                {% if form.confirm_password.errors %}
+                    <small class="text-danger">{{ form.confirm_password.errors[0] }}</small>
+                {% endif %}
+            </div>
+
+            <div class="d-grid">
+                {{ form.submit(class="btn btn-info btn-lg") }}
+            </div>
+        </form>
+        
+        <div class="login-link">
+            <p style="color:#b8bcc8">
+                Already have an account? 
+                <a href="/login">Login here</a>
+            </p>
+        </div>
+        
+        <div class="mt-3">
+            <small class="text-muted">
+                <i class="fas fa-info-circle"></i> 
+                <strong>Note:</strong> Your registration will be reviewed by admin before approval.
+            </small><br>
+            <small class="text-muted">
+                <i class="fas fa-envelope"></i> 
+                <strong>Important:</strong> Provide a valid email for password reset & notifications.
+            </small>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Toggle password visibility for password field
+    const togglePassword1 = document.getElementById('togglePassword1');
+    const passwordInput = document.getElementById('password');
+
+    if (togglePassword1 && passwordInput) {
+        togglePassword1.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    }
+
+    // Toggle password visibility for confirm password field
+    const togglePassword2 = document.getElementById('togglePassword2');
+    const confirmPasswordInput = document.getElementById('confirm_password');
+
+    if (togglePassword2 && confirmPasswordInput) {
+        togglePassword2.addEventListener('click', function() {
+            const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPasswordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    }
+</script>
+{% endblock %}

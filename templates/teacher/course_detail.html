@@ -1,0 +1,528 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 2rem 0 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 0 2rem;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        margin: 0;
+    }
+
+    .back-button {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .back-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(124, 111, 214, 0.4);
+    }
+
+    /* Course Info Card */
+    .course-info-card {
+        background: #2d3250;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        margin: 0 2rem 2rem 2rem;
+        border: 1px solid #3d4463;
+    }
+
+    .course-info-header {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+        padding: 1.5rem 2rem;
+    }
+
+    .course-info-header h2 {
+        color: white;
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: 600;
+    }
+
+    .course-info-body {
+        padding: 2rem;
+    }
+
+    .info-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+        background: #1a1d35;
+        padding: 1rem;
+        border-radius: 10px;
+        border-left: 4px solid #7269E3;
+    }
+
+    .info-item strong {
+        color: #b8bcc8;
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .info-item p {
+        color: white;
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .action-btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        color: white;
+    }
+
+    .btn-upload {
+        background: #98DEA3;
+        color: #1a1d35 !important;
+    }
+
+    .btn-upload:hover {
+        background: #a8e8b3;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(152, 222, 163, 0.4);
+    }
+
+    .btn-attendance {
+        background: #17A2B8;
+    }
+
+    .btn-attendance:hover {
+        background: #138496;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(23, 162, 184, 0.4);
+    }
+
+    .btn-history {
+        background: #6c757d;
+    }
+
+    .btn-history:hover {
+        background: #5a6268;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(108, 117, 125, 0.4);
+    }
+
+    /* Badge Styles */
+    .badge {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .badge-success {
+        background: #98DEA3;
+        color: #1a1d35;
+    }
+
+    .badge-danger {
+        background: #FF6B6B;
+        color: white;
+    }
+
+    .badge-warning {
+        background: #FDB022;
+        color: #1a1d35;
+    }
+
+    .badge-info {
+        background: #17A2B8;
+        color: white;
+    }
+
+    /* Table Wrapper */
+    .table-wrapper {
+        background: #2d3250;
+        border-radius: 20px;
+        padding: 0;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        overflow: hidden;
+        margin: 0 2rem 2rem 2rem;
+        border: 1px solid #3d4463;
+    }
+
+    .table-header {
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid #3d4463;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .table-header h3 {
+        color: white;
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+    }
+
+    .custom-table thead {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+    }
+
+    .custom-table thead th {
+        padding: 1.2rem 1rem;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: white;
+        border: none;
+        white-space: nowrap;
+    }
+
+    .custom-table tbody tr {
+        background: #2d3250;
+        border-bottom: 1px solid #3d4463;
+        transition: all 0.2s ease;
+    }
+
+    .custom-table tbody tr:hover {
+        background: #363b5e;
+    }
+
+    .custom-table tbody td {
+        padding: 1rem;
+        color: #9ca3af;
+        font-size: 0.9rem;
+        border: none;
+    }
+
+    .custom-table tbody td:first-child {
+        color: white;
+        font-weight: 700;
+    }
+
+    .email-cell {
+        color: #7269E3 !important;
+        font-size: 0.85rem;
+    }
+
+    .table-action-btn {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        text-decoration: none;
+        color: white;
+        margin: 0 0.2rem;
+    }
+
+    .btn-view {
+        background: #7269E3;
+    }
+
+    .btn-view:hover {
+        background: #8379e8;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(114, 105, 227, 0.4);
+    }
+
+    .btn-download {
+        background: #6c757d;
+    }
+
+    .btn-download:hover {
+        background: #5a6268;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(108, 117, 125, 0.4);
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 3rem;
+        color: #b8bcc8;
+    }
+
+    .no-data i {
+        font-size: 3rem;
+        color: #7269E3;
+        display: block;
+        margin-bottom: 1rem;
+    }
+
+    .no-data h4 {
+        color: white;
+        margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .action-buttons {
+            justify-content: flex-start;
+            width: 100%;
+        }
+
+        .action-btn {
+            flex: 1;
+            min-width: 150px;
+            justify-content: center;
+        }
+
+        .info-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <h1 class="page-title">
+        <i class="fas fa-book-open"></i> Course Details
+    </h1>
+    <a href="{{ url_for('teacher_dashboard') }}" class="back-button">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+
+<!-- Course Info Card -->
+<div class="course-info-card">
+    <div class="course-info-header">
+        <h2>
+            <i class="fas fa-graduation-cap"></i>
+            {{ course.course_code }} - {{ course.course_name }}
+        </h2>
+    </div>
+    <div class="course-info-body">
+        <div class="info-row">
+            <div class="info-item">
+                <strong><i class="fas fa-code"></i> Course Code</strong>
+                <p>{{ course.course_code }}</p>
+            </div>
+            <div class="info-item">
+                <strong><i class="fas fa-calendar-alt"></i> Semester</strong>
+                <p>Semester {{ course.semester }}</p>
+            </div>
+            <div class="info-item">
+                <strong><i class="fas fa-clock"></i> Credit Hours</strong>
+                <p>{{ course.credit_hours }} Credits</p>
+            </div>
+            <div class="info-item">
+                <strong><i class="fas fa-users"></i> Enrolled Students</strong>
+                <p>
+                    <span class="badge {% if course.current_enrolled >= course.max_capacity %}badge-danger{% else %}badge-success{% endif %}">
+                        {{ course.current_enrolled }} / {{ course.max_capacity }}
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{{ url_for('teacher_upload_assignment', course_id=course.id) }}" 
+               class="action-btn btn-upload">
+                <i class="fas fa-upload"></i> Upload Assignment
+            </a>
+            <a href="{{ url_for('teacher_mark_attendance', course_id=course.id) }}" 
+               class="action-btn btn-attendance">
+                <i class="fas fa-check-circle"></i> Mark Attendance
+            </a>
+            <a href="{{ url_for('teacher_attendance_history', course_id=course.id) }}" 
+               class="action-btn btn-history">
+                <i class="fas fa-history"></i> Attendance History
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Registered Students -->
+<div class="table-wrapper">
+    <div class="table-header">
+        <h3>
+            <i class="fas fa-user-graduate"></i>
+            Registered Students
+        </h3>
+        <span class="badge badge-info">{{ students|length }} Students</span>
+    </div>
+    <div class="table-responsive">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Student ID</th>
+                    <th>Email</th>
+                    <th>Semester</th>
+                    <th>Section</th>
+                    <th>Attendance</th>
+                    <th>Predicted Score</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if students %}
+                {% for student in students %}
+                <tr>
+                    <td><strong>{{ loop.index }}</strong></td>
+                    <td><strong>{{ student.student_id }}</strong></td>
+                    <td>
+                        <span class="email-cell" title="{{ student.email }}">
+                            <i class="fas fa-envelope"></i> {{ student.email }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge badge-info">Sem {{ student.current_semester }}</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-warning">{{ student.section or 'N/A' }}</span>
+                    </td>
+                    <td>
+                        <span class="badge {% if student.attendance < 75 %}badge-warning{% else %}badge-success{% endif %}">
+                            {{ student.attendance }}%
+                        </span>
+                    </td>
+                    <td>{{ student.final_score }}</td>
+                    <td>
+                        <span class="badge {% if student.pass_fail == 'Pass' %}badge-success{% else %}badge-danger{% endif %}">
+                            {{ student.pass_fail }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="8">
+                        <div class="no-data">
+                            <i class="fas fa-user-slash"></i>
+                            <h4>No Students Registered Yet!</h4>
+                            <p>Students can register for this course from their dashboard.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Assignments - YEH SECTION FIXED HAI -->
+<div class="table-wrapper">
+    <div class="table-header">
+        <h3>
+            <i class="fas fa-clipboard-list"></i>
+            Assignments
+        </h3>
+        <span class="badge badge-info">{{ assignments|length }} Assignments</span>
+    </div>
+    <div class="table-responsive">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Due Date</th>
+                    <th>Max Marks</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if assignments %}
+                {% for assignment in assignments %}
+                <tr>
+                    <td><strong>{{ assignment.title }}</strong></td>
+                    <td>{{ assignment.description[:50] }}{% if assignment.description|length > 50 %}...{% endif %}</td>
+                    <td>{{ assignment.due_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>{{ assignment.max_marks }}</td>
+                    <td>
+                        {% set submission_count = assignment.submissions|length %}
+                        <span class="badge badge-info">
+                            {{ submission_count }} Submissions
+                        </span>
+                    </td>
+                    <td>
+                        <!-- YEH LINE FIXED HAI - Correct route name -->
+                        <a href="{{ url_for('teacher_assignment_submissions', assignment_id=assignment.id) }}" 
+                           class="table-action-btn btn-view">
+                            <i class="fas fa-eye"></i> View Submissions
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="6">
+                        <div class="no-data">
+                            <i class="fas fa-clipboard"></i>
+                            <h4>No Assignments Yet!</h4>
+                            <p>Click "Upload Assignment" to create one.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

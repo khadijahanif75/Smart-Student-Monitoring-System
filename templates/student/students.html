@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-4">All Students Performance</h1>
+<p class="text-muted">Compare your performance with others</p>
+
+<div class="table-responsive">
+    <table class="table table-hover table-bordered">
+        <thead class="table-primary">
+            <tr>
+                <th>Rank</th>
+                <th>Student ID</th>
+                <th>Final Score</th>
+                <th>Study Hours</th>
+                <th>Attendance</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students|sort(attribute='final_score', reverse=True) %}
+            <tr {% if s.student_id == current_student.student_id %}class="table-success fw-bold"{% endif %}>
+                <td>{{ loop.index }}</td>
+                <td>
+                    {{ s.student_id }}
+                    {% if s.student_id == current_student.student_id %} ← You{% endif %}
+                </td>
+                <td>{{ s.final_score }}</td>
+                <td>{{ s.study_hours }}</td>
+                <td>{{ s.attendance }}%</td>
+                <td>
+                    <span class="badge bg-{{ 'success' if s.pass_fail == 'Pass' else 'danger' }}">
+                        {{ s.pass_fail }}
+                    </span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<a href="/student/dashboard" class="btn btn-primary mt-3">Back to My Dashboard</a>
+{% endblock %}

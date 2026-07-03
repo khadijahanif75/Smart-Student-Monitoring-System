@@ -1,0 +1,701 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1d35 0%, #272C39 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 2rem 0 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 0 2rem;
+    }
+
+    .page-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        margin: 0;
+    }
+
+    .back-button {
+        background: #7269E3 !important;
+        color: white !important;
+        padding: 1rem 2rem;
+        border: none !important;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none !important;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+        background: #8379e8 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(114, 105, 227, 0.4);
+    }
+
+    /* Search Bar Styling */
+    .search-container {
+        background: #2d3250;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin: 0 2rem 2rem 2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        border: 1px solid #3d4463;
+    }
+
+    .search-form {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .search-input-wrapper {
+        flex: 1;
+        min-width: 300px;
+        position: relative;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 1.2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #7269E3;
+        font-size: 1.1rem;
+        z-index: 10;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 1rem 1rem 1rem 3rem;
+        background: #3d4463;
+        border: 2px solid #4a5174;
+        border-radius: 10px;
+        color: #b8bcc8;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: #7269E3;
+        background: #424866;
+        box-shadow: 0 0 0 3px rgba(114, 105, 227, 0.2);
+    }
+
+    .search-input::placeholder {
+        color: #6b7299;
+    }
+
+    .search-button {
+        padding: 1rem 2rem;
+        background: #7269E3;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .search-button:hover {
+        background: #8379e8;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(114, 105, 227, 0.4);
+    }
+
+    .clear-button {
+        padding: 1rem 1.5rem;
+        background: #4a5174;
+        color: #b8bcc8;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .clear-button:hover {
+        background: #555c82;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .search-info {
+        color: #b8bcc8;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .search-info i {
+        color: #7269E3;
+    }
+
+    .table-wrapper {
+        background: #2d3250;
+        border-radius: 20px;
+        padding: 0;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        overflow: hidden;
+        margin: 0 2rem;
+        border: 1px solid #3d4463;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+    }
+
+    .custom-table thead {
+        background: linear-gradient(135deg, #7c6fd6, #9b8ce8);
+    }
+
+    .custom-table thead th {
+        padding: 1.2rem 1rem;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: white;
+        border: none;
+        white-space: nowrap;
+    }
+
+    .custom-table tbody tr {
+        background: #2d3250;
+        border-bottom: 1px solid #3d4463;
+        transition: all 0.2s ease;
+    }
+
+    .custom-table tbody tr:hover {
+        background: #363b5e;
+    }
+
+    .custom-table tbody td {
+        padding: 1rem;
+        color: #9ca3af;
+        font-size: 0.9rem;
+        border: none;
+    }
+
+    .custom-table tbody td:first-child {
+        color: white;
+        font-weight: 700;
+    }
+
+    .email-cell {
+        color: #7269E3 !important;
+        font-size: 0.85rem;
+        max-width: 250px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 0.4rem 0.8rem;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-align: center;
+        min-width: 80px;
+    }
+
+    .badge-success {
+        background: #98DEA3;
+        color: #1a1d35;
+    }
+
+    .badge-warning {
+        background: #FDB022;
+        color: #1a1d35;
+    }
+
+    .subject-badge {
+        display: inline-block;
+        padding: 0.3rem 0.7rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        background: #17A2B8;
+        color: white;
+        margin: 0.2rem;
+    }
+
+    .subjects-cell {
+        max-width: 300px;
+    }
+
+    /* Delete Button Styling */
+    .delete-btn {
+        background: #FF6B6B;
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .delete-btn:hover {
+        background: #ff5252;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    }
+
+    /* Confirmation Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(5px);
+    }
+
+    .modal.show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-content {
+        background: #2d3250;
+        border-radius: 20px;
+        padding: 2rem;
+        max-width: 500px;
+        width: 90%;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        border: 1px solid #3d4463;
+        animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+        from {
+            transform: translateY(-50px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .modal-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #3d4463;
+    }
+
+    .modal-header i {
+        font-size: 2rem;
+        color: #FF6B6B;
+    }
+
+    .modal-header h3 {
+        color: white;
+        margin: 0;
+        font-size: 1.5rem;
+    }
+
+    .modal-body {
+        color: #b8bcc8;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+
+    .teacher-info {
+        background: #1a1d35;
+        padding: 1rem;
+        border-radius: 10px;
+        margin: 1rem 0;
+        border-left: 4px solid #FF6B6B;
+    }
+
+    .teacher-info p {
+        margin: 0.5rem 0;
+        color: #9ca3af;
+    }
+
+    .teacher-info strong {
+        color: white;
+    }
+
+    .modal-footer {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+    }
+
+    .modal-btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .modal-btn-cancel {
+        background: #4a5174;
+        color: #b8bcc8;
+    }
+
+    .modal-btn-cancel:hover {
+        background: #555c82;
+        color: white;
+    }
+
+    .modal-btn-confirm {
+        background: #FF6B6B;
+        color: white;
+    }
+
+    .modal-btn-confirm:hover {
+        background: #ff5252;
+        box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    }
+
+    .info-icon {
+        color: #7269E3;
+        cursor: help;
+        margin-left: 0.3rem;
+        font-size: 0.8rem;
+    }
+
+    .results-badge {
+        display: inline-block;
+        background: #17A2B8;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-left: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .search-form {
+            flex-direction: column;
+        }
+
+        .search-input-wrapper {
+            width: 100%;
+            min-width: auto;
+        }
+
+        .search-button, .clear-button {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .results-badge {
+            margin-left: 0;
+            margin-top: 0.5rem;
+        }
+
+        .modal-content {
+            width: 95%;
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            flex-direction: column;
+        }
+
+        .modal-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <h1 class="page-title">
+        All Teachers ({{ teachers|length }})
+        {% if search_query %}
+            <span class="results-badge">
+                <i class="fas fa-filter"></i> Filtered
+            </span>
+        {% endif %}
+        <i class="fas fa-info-circle info-icon" title="Teacher database with search functionality"></i>
+    </h1>
+    <a href="/admin/dashboard" class="back-button">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+
+<!-- Search Bar -->
+<div class="search-container">
+    <form method="GET" action="/admin/teachers" class="search-form">
+        <div class="search-input-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input 
+                type="text" 
+                name="search" 
+                class="search-input" 
+                placeholder="Search by username or email..." 
+                value="{{ search_query or '' }}"
+                autocomplete="off"
+            >
+        </div>
+        <button type="submit" class="search-button">
+            <i class="fas fa-search"></i>
+            Search
+        </button>
+        {% if search_query %}
+        <a href="/admin/teachers" class="clear-button">
+            <i class="fas fa-times"></i>
+            Clear
+        </a>
+        {% endif %}
+    </form>
+    <div class="search-info">
+        <i class="fas fa-info-circle"></i>
+        <span>Search is case-insensitive. Partial matches are supported.</span>
+    </div>
+</div>
+
+<div class="table-wrapper">
+    <div class="table-responsive">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Subjects Teaching</th>
+                    <th>Status</th>
+                    <th>Joined Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if teachers %}
+                {% for teacher in teachers %}
+                <tr>
+                    <td><strong>{{ loop.index }}</strong></td>
+                    <td>{{ teacher.username }}</td>
+                    <td>
+                        <span class="email-cell" title="{{ teacher.email }}">
+                            <i class="fas fa-envelope"></i> {{ teacher.email }}
+                        </span>
+                    </td>
+                    <td class="subjects-cell">
+                        {% if teacher.teaching_subjects %}
+                            {% set subject_list = teacher.teaching_subjects.split(',') %}
+                            {% for subject in subject_list %}
+                                <span class="subject-badge">
+                                    <i class="fas fa-book"></i> {{ subject.strip() }}
+                                </span>
+                            {% endfor %}
+                        {% else %}
+                            <span style="color: #9ca3af; font-style: italic;">
+                                <i class="fas fa-info-circle"></i> No subjects assigned
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if teacher.user.is_approved %}
+                        <span class="badge badge-success">
+                            <i class="fas fa-check-circle"></i> Approved
+                        </span>
+                        {% else %}
+                        <span class="badge badge-warning">
+                            <i class="fas fa-clock"></i> Pending
+                        </span>
+                        {% endif %}
+                    </td>
+                    <td>{{ teacher.created_at.strftime('%d %b %Y') if teacher.created_at else 'N/A' }}</td>
+                    <td>
+                        <button class="delete-btn" 
+                                onclick="confirmDelete('{{ teacher.username }}', '{{ teacher.email }}', '{{ teacher.id }}')">
+                            <i class="fas fa-trash-alt"></i>
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 3rem; color: #b8bcc8;">
+                        <i class="fas fa-users-slash" style="font-size: 3rem; color: #7269E3; display: block; margin-bottom: 1rem;"></i>
+                        <h4 style="color: white; margin-bottom: 0.5rem;">No Teachers Found</h4>
+                        <p style="margin: 0;">{% if search_query %}No results for "{{ search_query }}"{% else %}No teachers registered yet.{% endif %}</p>
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Confirm Deletion</h3>
+        </div>
+        <div class="modal-body">
+            <p>Are you sure you want to delete this teacher?</p>
+            <div class="teacher-info">
+                <p><strong>Username:</strong> <span id="modalTeacherUsername"></span></p>
+                <p><strong>Email:</strong> <span id="modalTeacherEmail"></span></p>
+            </div>
+            <p style="color: #FF6B6B; font-weight: 600;">
+                <i class="fas fa-exclamation-circle"></i> This action cannot be undone!
+            </p>
+        </div>
+        <div class="modal-footer">
+            <button class="modal-btn modal-btn-cancel" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+                Cancel
+            </button>
+            <form id="deleteForm" method="POST" style="margin: 0;">
+                <button type="submit" class="modal-btn modal-btn-confirm">
+                    <i class="fas fa-trash-alt"></i>
+                    Yes, Delete
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <div style="background: #2d3250; padding: 1.5rem; border-radius: 10px; border: 1px solid #3d4463;">
+                <h5 style="color: white; margin-bottom: 1rem;">
+                    <i class="fas fa-info-circle"></i> Information
+                </h5>
+                <div style="color: #9ca3af; font-size: 0.9rem; line-height: 1.8;">
+                    <p style="margin: 0.5rem 0;">
+                        <i class="fas fa-search" style="color: #7269E3;"></i> 
+                        <strong style="color: white;">Search:</strong> 
+                        Enter username or email (case-insensitive)
+                    </p>
+                    <p style="margin: 0.5rem 0;">
+                        <i class="fas fa-book" style="color: #7269E3;"></i> 
+                        <strong style="color: white;">Subjects:</strong> 
+                        Shows all subjects assigned to each teacher
+                    </p>
+                    <p style="margin: 0.5rem 0;">
+                        <i class="fas fa-envelope" style="color: #7269E3;"></i> 
+                        <strong style="color: white;">Email:</strong> 
+                        Teachers can use password reset and receive notifications
+                    </p>
+                    <p style="margin: 0.5rem 0;">
+                        <i class="fas fa-check-circle" style="color: #98DEA3;"></i> 
+                        <strong style="color: white;">Status:</strong> 
+                        Approved teachers can access the system
+                    </p>
+                    <p style="margin: 0.5rem 0;">
+                        <i class="fas fa-trash-alt" style="color: #FF6B6B;"></i> 
+                        <strong style="color: white;">Delete:</strong> 
+                        Permanently remove teacher data (user account will also be deleted)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto-focus search input on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.querySelector('.search-input');
+        if (searchInput && !searchInput.value) {
+            searchInput.focus();
+        }
+    });
+
+    // Clear search on ESC key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const modal = document.getElementById('deleteModal');
+            if (modal.classList.contains('show')) {
+                closeModal();
+            } else {
+                const searchInput = document.querySelector('.search-input');
+                if (searchInput && searchInput.value) {
+                    window.location.href = '/admin/teachers';
+                }
+            }
+        }
+    });
+
+    // Delete confirmation modal
+    function confirmDelete(username, email, dbId) {
+        document.getElementById('modalTeacherUsername').textContent = username;
+        document.getElementById('modalTeacherEmail').textContent = email;
+        document.getElementById('deleteForm').action = `/admin/delete-teacher/${dbId}`;
+        document.getElementById('deleteModal').classList.add('show');
+    }
+
+    function closeModal() {
+        document.getElementById('deleteModal').classList.remove('show');
+    }
+
+    // Close modal on outside click
+    window.onclick = function(event) {
+        const modal = document.getElementById('deleteModal');
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+</script>
+
+{% endblock %}
